@@ -14,6 +14,7 @@ Operator and contributor guides for Ethernity.
 - [Release artifacts](https://github.com/MinorGlitch/ethernity/blob/master/docs/release_artifacts.md)
 
 ## More
+- [[Command Cheatsheet]]
 - [[Troubleshooting]]
 - [[Template Gallery]]
 - [[FAQ]]
