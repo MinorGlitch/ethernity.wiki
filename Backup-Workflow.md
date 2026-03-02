@@ -11,7 +11,7 @@ Use this page to choose a backup strategy that matches your custody policy and o
 ## Baseline Recommendations
 
 - Start with test data and complete a full restore drill.
-- Use canonical design names: `archive`, `forge`, `ledger`, `maritime`, `sentinel`.
+- Use supported design names: `archive`, `forge`, `ledger`, `maritime`, `sentinel`.
 - Keep primary docs, fallback docs, and shard docs in separate custody paths.
 - Keep one independent backup path outside Ethernity.
 

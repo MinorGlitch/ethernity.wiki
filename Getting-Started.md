@@ -60,7 +60,7 @@ If `cmp` prints nothing and exits successfully, your drill passed.
 
 ## Design Names
 
-Use canonical design names only:
+Use supported design names only:
 
 - `archive`
 - `forge`
