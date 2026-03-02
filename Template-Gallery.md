@@ -2,7 +2,7 @@
 
 Use this page to pick a design style that fits your workflow.
 
-Canonical design names:
+Supported design names:
 
 - archive
 - forge
@@ -39,6 +39,13 @@ First-page previews of the generated PDF set.
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/sentinel_fallback_preview.png?raw=1" alt="Sentinel fallback document preview (first page)" width="24%">
 </p>
 
+Recovery kit pages (first page and last instructions page):
+
+<p align="center">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/sentinel_kit_preview.png?raw=1" alt="Sentinel recovery kit preview (first page)" width="48%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/sentinel_kit_instructions_preview.png?raw=1" alt="Sentinel recovery kit instructions preview (last page)" width="48%">
+</p>
+
 ## Ledger (Default)
 
 First-page previews of the generated PDF set.
@@ -48,6 +55,13 @@ First-page previews of the generated PDF set.
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_shard_preview.png?raw=1" alt="Ledger shard document preview (first page)" width="24%">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_kit_preview.png?raw=1" alt="Ledger recovery kit preview (first page)" width="24%">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_fallback_preview.png?raw=1" alt="Ledger fallback document preview (first page)" width="24%">
+</p>
+
+Recovery kit pages (first page and last instructions page):
+
+<p align="center">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_kit_preview.png?raw=1" alt="Ledger recovery kit preview (first page)" width="48%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_kit_instructions_preview.png?raw=1" alt="Ledger recovery kit instructions preview (last page)" width="48%">
 </p>
 
 ## Forge (Modern)
@@ -61,6 +75,13 @@ First-page previews of the generated PDF set.
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_fallback_preview.png?raw=1" alt="Forge fallback document preview (first page)" width="24%">
 </p>
 
+Recovery kit pages (first page and last instructions page):
+
+<p align="center">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_kit_preview.png?raw=1" alt="Forge recovery kit preview (first page)" width="48%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_kit_instructions_preview.png?raw=1" alt="Forge recovery kit instructions preview (last page)" width="48%">
+</p>
+
 ## Maritime (Classic)
 
 First-page previews of the generated PDF set.
@@ -70,6 +91,13 @@ First-page previews of the generated PDF set.
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_shard_preview.png?raw=1" alt="Maritime shard document preview (first page)" width="24%">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_kit_preview.png?raw=1" alt="Maritime recovery kit preview (first page)" width="24%">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_fallback_preview.png?raw=1" alt="Maritime fallback document preview (first page)" width="24%">
+</p>
+
+Recovery kit pages (first page and last instructions page):
+
+<p align="center">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_kit_preview.png?raw=1" alt="Maritime recovery kit preview (first page)" width="48%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_kit_instructions_preview.png?raw=1" alt="Maritime recovery kit instructions preview (last page)" width="48%">
 </p>
 
 ## Archive (Compact)
@@ -83,10 +111,18 @@ First-page previews of the generated PDF set.
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_fallback_preview.png?raw=1" alt="Archive fallback document preview (first page)" width="24%">
 </p>
 
+Recovery kit pages (first page and last instructions page):
+
+<p align="center">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_kit_preview.png?raw=1" alt="Archive recovery kit preview (first page)" width="48%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_kit_instructions_preview.png?raw=1" alt="Archive recovery kit instructions preview (last page)" width="48%">
+</p>
+
 ## Notes
 
 - Preview appearance varies by paper size and design capabilities.
 - Recovery kit index pages appear only when the design provides a compatible index template.
+- Recovery kit instruction-page previews above use the last page of each generated kit PDF.
 
 If you are unsure, start with `ledger`.
 
