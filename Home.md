@@ -1,55 +1,46 @@
 # Ethernity Wiki
 
-Practical runbooks for operators and maintainers using Ethernity stable v1.
+Welcome. This wiki is the practical guide for using Ethernity day to day.
 
-Ethernity creates encrypted, printable recovery artifacts (QR docs, fallback text, and optional shard
-documents) for offline-capable recovery workflows.
+In simple terms, Ethernity helps you create encrypted recovery documents you can store offline and use
+later if you need to restore data.
 
-## Quick Start Path
+## New Here? Start in This Order
 
-If this is your first time:
+1. [[Getting Started]]
+2. [[Backup Workflow]]
+3. [[Recovery Workflow]]
+4. [[Troubleshooting]] if anything feels off
 
-1. Read [[Getting Started]].
-2. Run a test backup from [[Backup Workflow]].
-3. Run a full drill from [[Recovery Workflow]].
-4. Use [[Troubleshooting]] for any parser/render/signature issues.
+## Pick the Section You Need
 
-## Choose Your Role
+### For most users
 
-### Operators
+- [[Getting Started]] - quick first successful backup + restore
+- [[Backup Workflow]] - when to shard, and how to store docs safely
+- [[Recovery Workflow]] - easiest way to recover from scans or fallback text
+- [[Recovery Kit]] - browser helper (lean vs scanner)
+- [[Security and Trust Model]] - plain-language trust choices
+- [[FAQ]] - short answers to common questions
 
-- [[Getting Started]] - first successful backup+recover drill
-- [[Backup Workflow]] - backup runbooks and checklists
-- [[Recovery Workflow]] - recovery order and input mode choices
-- [[Recovery Kit]] - lean vs scanner kit usage and offline posture
-- [[Security and Trust Model]] - what verification proves (and what it does not)
-- [[Threat Model]] - assumptions, attack surfaces, controls, and residual risks
-- [[Troubleshooting]] - common failures and quick fixes
+### For maintainers and release owners
 
-### Maintainers
+- [[Maintainer Release Runbook]] - release steps and checks
+- [[Release Artifacts]] - how to verify published binaries
+- [[Threat Model]] - risk assumptions and controls
+- [[Command Cheatsheet]] - command reference and config examples
+- [[Template Gallery]] - design options and preview links
 
-- [[Maintainer Release Runbook]] - release prechecks and publishing flow
-- [[Release Artifacts]] - binary verification and provenance checks
-- [[Command Cheatsheet]] - common command patterns and config defaults
-- [[Template Gallery]] - canonical design overview and preview links
-- [[FAQ]] - short answers to common operator/maintainer questions
+## Quick Safety Reminders
 
-## Safety Notes
+- Always run a recovery drill before trusting a new setup.
+- Keep docs in separate places (do not store everything together).
+- Keep an independent backup outside Ethernity.
+- Use the recovery kit offline when possible.
 
-- Treat recovery as an operational process, not just a command.
-- Run periodic recovery drills from printed artifacts.
-- Keep independent backups; do not rely on one path.
-- Prefer offline recovery kit usage whenever possible.
-
-## Canonical Source-of-Truth (Repo)
+## Canonical References in the Main Repo
 
 - [Format spec](https://github.com/MinorGlitch/ethernity/blob/master/docs/format.md)
 - [Format notes](https://github.com/MinorGlitch/ethernity/blob/master/docs/format_notes.md)
 - [Release artifacts reference](https://github.com/MinorGlitch/ethernity/blob/master/docs/release_artifacts.md)
 - [Security policy](https://github.com/MinorGlitch/ethernity/blob/master/SECURITY.md)
-
-## Project Docs
-
-- [README](https://github.com/MinorGlitch/ethernity/blob/master/README.md)
-- [CONTRIBUTING](https://github.com/MinorGlitch/ethernity/blob/master/CONTRIBUTING.md)
-- [AGENTS.md](https://github.com/MinorGlitch/ethernity/blob/master/AGENTS.md)

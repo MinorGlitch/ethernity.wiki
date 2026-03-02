@@ -1,19 +1,26 @@
 # Threat Model
 
-This page documents the practical threat model for Ethernity stable v1, including assumptions,
-attack surfaces, controls, and residual risks.
+This page explains what risks Ethernity is designed to handle, and what you still need to handle with
+good operational practice.
 
-It is written for both operators and maintainers.
+It is written for both users and maintainers.
+
+## One-Minute Summary
+
+- Ethernity is strong at detecting corruption and mixed backup inputs.
+- It helps with offline recovery and optional quorum-based custody.
+- It cannot protect you from every risk (for example, a fully compromised endpoint).
+- You still need drills, separation of storage, and release verification discipline.
 
 ## Security Goals
 
-Primary goals:
+Main goals:
 
 - Preserve confidentiality of backed-up payloads.
 - Detect corruption and cross-set mixing during recovery.
 - Preserve operational recoverability from printed and offline artifacts.
 
-Secondary goals:
+Additional goals:
 
 - Provide cryptographic provenance checks for release artifacts.
 - Support high-assurance workflows through external trust policy.
@@ -21,7 +28,7 @@ Secondary goals:
 ## Assets to Protect
 
 - Backup payload plaintext.
-- Passphrase material (including generated mnemonic passphrases).
+- Passphrase material.
 - Shard documents (passphrase shards and signing-key shards).
 - Recovery artifacts (`qr_document.pdf`, `recovery_document.pdf`, optional shard PDFs).
 - Signing public key trust expectations in high-assurance workflows.
@@ -33,7 +40,7 @@ Secondary goals:
 3. **Recovery boundary**: machine/browser used for reconstruction/decryption.
 4. **Release boundary**: downloaded binaries and provenance verification.
 
-Crossing any boundary changes attacker opportunities.
+Each boundary can fail in different ways, so controls should be layered.
 
 ## Assumptions
 
@@ -45,7 +52,7 @@ Crossing any boundary changes attacker opportunities.
 ## Out of Scope
 
 - Compromised endpoint with full runtime control at backup/recovery time.
-- Coercion/insider threats beyond documented custody controls.
+- Coercion/insider threats beyond your custody policy.
 - Hardware/firmware implant-level attacks.
 
 ## Adversary Profiles
@@ -64,14 +71,14 @@ Crossing any boundary changes attacker opportunities.
 
 ## Threats and Controls
 
-| Threat | Typical impact | Built-in controls | Residual risk |
+| Threat | What can happen | Built-in controls | What you still need to do |
 | --- | --- | --- | --- |
-| Corrupted QR/fallback data | Recovery failure or wrong output | strict framing/decoder validation, hash checks, dedupe/conflict checks | operator must re-collect clean inputs |
-| Mixed artifacts from different backups | invalid reconstruction | doc id/hash consistency checks, parser bounds, shard consistency checks | operator workflow mistakes still possible |
-| Partial artifact loss | inability to recover | fallback path + optional threshold sharding | if below threshold, recovery unavailable |
-| Full artifact-set substitution | false confidence in foreign set | internal consistency/signature checks | requires external trust anchor for strong identity assurance |
-| Release artifact tampering | malicious binary execution | Sigstore bundle verification, release runbook checks | skipped verification by operator |
-| Online browser environment during kit usage | telemetry/exfiltration exposure | offline warnings and operator guidance | warning is advisory; network state is not a hard guarantee |
+| Corrupted QR/fallback data | Restore fails or output is wrong | strict parsing, hash checks, conflict checks | collect clean inputs again |
+| Mixed files from different backups | Rebuild fails | doc-id/hash consistency checks | keep one backup set per recovery run |
+| Missing artifacts | Recovery may be impossible | fallback mode + optional sharding | keep custody and retention policy tight |
+| Full-set substitution | You may trust the wrong set | internal checks still run | use external trust anchors in high-assurance workflows |
+| Release artifact tampering | Running malicious binary | Sigstore-based verification guidance | always verify before execution |
+| Using kit while online | extra exposure risk | online warning in kit | prefer offline and controlled environments |
 
 ## Trust Modes for Recovery
 
@@ -87,7 +94,7 @@ Crossing any boundary changes attacker opportunities.
 - Stronger against full-set substitution.
 - Higher operational burden.
 
-See [[Security and Trust Model]] for concise operator guidance.
+See [[Security and Trust Model]] for quick operator guidance.
 
 ## Operational Controls (Recommended)
 
@@ -105,7 +112,7 @@ See [[Security and Trust Model]] for concise operator guidance.
 
 ## Incident Response Triggers
 
-Escalate and pause normal operations if any of the following occurs:
+Escalate and pause normal operations if any of the following happens:
 
 - unexpected signature/key mismatch in a high-assurance workflow
 - repeated parser/conflict failures with previously known-good artifacts

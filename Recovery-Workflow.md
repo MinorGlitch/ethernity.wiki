@@ -1,6 +1,6 @@
 # Recovery Workflow
 
-Guides and runbook templates for restoring backups.
+Use this page when you need to restore data from Ethernity artifacts.
 
 ## Recovery Input Data Flow
 
@@ -30,11 +30,18 @@ flowchart TD
 | Scan quality poor but fallback text present | `--fallback-file` |
 | Partial scans plus shard text files | `--scan` + `--shard-fallback-file` |
 
+Quick advice:
+
+- Use `--scan` first if you have clean scan files.
+- Use `--fallback-file` when QR scans are weak or incomplete.
+- Keep each recovery run limited to one backup set.
+
 ## Trust Interpretation
 
-Recovery verification proves integrity and internal consistency for the provided artifact set.
-For high-assurance environments, pair this with explicit external trust-anchor policy and documented
-artifact custody controls.
+Recovery checks are very good at catching corruption and mixed inputs.
+
+For stricter identity assurance in high-risk environments, also use an external trust policy (for
+example, separately managed signer key expectations and custody procedures).
 
 See [[Security and Trust Model]] for threat-model framing.
 
@@ -56,9 +63,9 @@ ethernity recover \
 ```
 
 Operator checklist:
-- [ ] Confirm scan directory contains only intended backup materials
-- [ ] Validate recovered output hash/bytes against a trusted reference
-- [ ] Preserve original scan exports until validation completes
+- [ ] Make sure the scan folder contains only one backup set
+- [ ] Compare recovered output against a trusted reference
+- [ ] Keep original scan exports until validation is done
 
 ## Playbook D: Fallback-Text-First Recovery
 
@@ -75,9 +82,9 @@ cat ./incident/recovery_fallback.txt | ethernity recover --fallback-file - --out
 ```
 
 Operator checklist:
-- [ ] Preserve original fallback source before manual cleanup
-- [ ] Keep fallback/shard inputs grouped by document id
-- [ ] Verify output hash and rerun with a fresh copy on parser errors
+- [ ] Keep an untouched copy of fallback text before editing/cleanup
+- [ ] Keep fallback and shard inputs grouped by document id
+- [ ] If parsing fails, retry with a fresh copy of source text
 
 ## Related
 

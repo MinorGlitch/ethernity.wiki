@@ -2,6 +2,8 @@
 
 This runbook is for maintainers preparing and publishing releases.
 
+If you are in a hurry, do not skip Section 2 (local checks) and Section 3 (tag/release gating).
+
 ## 1) Pre-Release Checklist
 
 - Ensure branch is clean and synced.
@@ -77,6 +79,11 @@ See [[Release Artifacts]] for operator-facing verification commands.
 
 - Confirm tests do not assert POSIX-only path strings.
 - Normalize expected path assertions using platform-native `Path` string rendering.
+
+### Coverage gate suddenly drops
+
+- Re-run the exact CI command locally.
+- Confirm test selection still matches current CI workflow.
 
 ## 6) Post-Release Tasks
 

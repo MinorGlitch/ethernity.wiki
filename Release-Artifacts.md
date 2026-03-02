@@ -1,6 +1,6 @@
 # Release Artifacts and Verification
 
-This guide covers the release packaging outputs published via GitHub Releases and the recommended verification workflow.
+This guide explains what files are published in releases and how to verify them before running anything.
 
 ## Quick Verification Checklist
 
@@ -8,6 +8,8 @@ This guide covers the release packaging outputs published via GitHub Releases an
 - Verify bundle with `cosign verify-blob --bundle ...`.
 - Confirm artifact name matches expected OS/arch.
 - Optionally inspect SBOM.
+
+If you skip verification, you are accepting extra supply-chain risk.
 
 ## Naming Scheme
 
@@ -38,7 +40,7 @@ Current release matrix:
 
 ## Companion Files
 
-Each archive is published with sidecars:
+Each archive comes with extra verification files:
 - `*.sbom.cdx.json` - CycloneDX SBOM
 - `*.sigstore.json` - Sigstore bundle for signed artifacts (archive and SBOM)
 - `*.sig` and `*.pem` - optional detached signature/certificate pair (may be absent)

@@ -1,16 +1,16 @@
 # Getting Started
 
-This page gives a fast, practical first drill for Ethernity stable v1.
+This page helps you do your first successful backup and restore with minimal setup.
 
 ## Prerequisites
 
 - Install Ethernity (see [README](https://github.com/MinorGlitch/ethernity/blob/master/README.md)).
-- Use non-critical test data for first run.
-- Keep enough free disk space for generated PDF artifacts.
+- Use test data (not real secrets) for your first run.
+- Have enough free disk space for a few PDF files.
 
 ## What You Will Produce
 
-Typical output set:
+You will usually get these files:
 
 - `qr_document.pdf`
 - `recovery_document.pdf`
@@ -18,15 +18,15 @@ Typical output set:
 - optional `signing-key-shard-*-N-of-K.pdf`
 - optional `recovery_kit_index.pdf` (design-dependent)
 
-## 10-Minute First Drill
+## First Drill (About 10 Minutes)
 
-Create test input:
+Create a tiny test file:
 
 ```sh
 printf "ethernity test payload\n" > payload.txt
 ```
 
-Run backup (with passphrase sharding + signing-key sharding):
+Run backup (example with sharding enabled):
 
 ```sh
 ethernity backup \
@@ -40,24 +40,24 @@ ethernity backup \
   --signing-key-shard-count 3
 ```
 
-Recover from generated artifacts:
+Now recover from the generated folder:
 
 ```sh
 ethernity recover --scan ./backup-demo --output ./restored.txt
 ```
 
-Verify output:
+Check that the recovered file matches the original:
 
 ```sh
 cmp ./payload.txt ./restored.txt
 ```
 
-If `cmp` exits successfully, your end-to-end drill passed.
+If `cmp` prints nothing and exits successfully, your drill passed.
 
 ## Operational Baseline
 
-- Run at least one drill for every workflow pattern you plan to use.
-- Store recovery materials separately (do not keep everything together).
+- Run at least one real drill for each workflow style you plan to rely on.
+- Store recovery materials in separate locations.
 - Keep an independent backup path.
 
 ## Verification References
@@ -71,3 +71,5 @@ If `cmp` exits successfully, your end-to-end drill passed.
 - [[Recovery Workflow]]
 - [[Security and Trust Model]]
 - [[Recovery Kit]]
+
+Tip: if anything fails, open [[Troubleshooting]] before changing too many settings at once.

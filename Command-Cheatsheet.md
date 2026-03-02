@@ -1,6 +1,8 @@
 # Command Cheatsheet
 
-## Core Commands by Task
+This page is copy/paste friendly. Start with the quick commands, then use the advanced section only if needed.
+
+## Quick Commands
 
 | Task | Command |
 | --- | --- |
@@ -17,17 +19,17 @@ Notes:
 - `recover --output` defaults to stdout only for single-file recovery.
 - Multi-file recovery requires `--output` to be a directory path.
 
-## Global Overrides
+## Common Global Flags
 
 | Category | Flags | Meaning | Example |
 | --- | --- | --- | --- |
 | Config | `--config` | use custom config file | `ethernity --config ./ops/config.toml backup ...` |
 | Layout | `--paper`, `--design` | override paper/design for this run | `ethernity --paper Letter --design forge backup ...` |
-| Debug | `--debug`, `--debug-max-bytes`, `--debug-reveal-secrets` | inspect internals with masked-by-default secrets | `ethernity --debug --debug-max-bytes 4096 backup ...` |
+| Debug | `--debug`, `--debug-max-bytes`, `--debug-reveal-secrets` | show deeper internals (masked by default) | `ethernity --debug --debug-max-bytes 4096 backup ...` |
 | Output | `--quiet` | suppress non-error output | `ethernity --quiet recover ...` |
 
 Use `--debug-reveal-secrets` only in controlled environments and never in shared terminals/log collectors.
-Debug output is richer in interactive terminals and automatically falls back to plain text in redirected logs.
+Debug output is richer in interactive terminals and falls back to plain text in redirected logs.
 
 ```sh
 # Safe debug (masked secrets)
@@ -39,7 +41,7 @@ ethernity --debug recover --scan ./backup-demo --output ./restored.bin
 
 ## Template Config (Design Names)
 
-Template sections in `config.toml` are design-name based. Use `name = "<design>"` in each template section.
+Template sections in `config.toml` use design names. Put `name = "<design>"` in each template section.
 
 Canonical design names:
 
@@ -71,9 +73,13 @@ name = "ledger"
 
 ## Operator Defaults in Config
 
-Use `config.toml` defaults to reduce repeated flags. Resolution order is `CLI > Env > Config > built-in`.
+Use `config.toml` defaults to avoid repeating the same flags.
 
-One-way boolean caveat:
+Priority order is:
+
+`CLI > Env > Config > built-in`
+
+Boolean caveat:
 - `quiet`, `no_color`, and `no_animations` are OR-style.
 - CLI can force them on, but there are no inverse flags to force them off.
 
@@ -109,6 +115,8 @@ render_jobs = "auto" # or positive integer
 Safety policy:
 - risky recovery bypass controls remain explicit CLI-only decisions
 - config defaults intentionally do not support `--rescue-mode` or `--yes`
+
+If you are just getting started, you can skip this advanced config block and use command-line flags first.
 
 ## Related
 

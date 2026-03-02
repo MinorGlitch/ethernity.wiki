@@ -1,12 +1,12 @@
 # Backup Workflow
 
-Use these runbook templates as starting points. Keep one playbook per backup scenario.
+Use this page to choose a backup style that fits your real-world needs.
 
 ## Baseline Recommendations
 
-- Start with test data and run a full recover drill.
-- Use canonical design names (`archive`, `forge`, `ledger`, `maritime`, `sentinel`).
-- Keep custody-separated storage for primary, fallback, and shard artifacts.
+- Start with test data and run a full restore drill.
+- Use only supported design names (`archive`, `forge`, `ledger`, `maritime`, `sentinel`).
+- Store primary docs, fallback docs, and shards in separate places.
 
 ## Backup Data Flow
 
@@ -45,48 +45,55 @@ flowchart TD
 | `shard_*.pdf` (optional) | Threshold shard artifacts when sharding enabled |
 | `signing_key_shard_*.pdf` (optional) | Separate signing-key shard artifacts |
 
+Plain-English summary:
+
+- No sharding: easiest to operate, fastest to recover.
+- Passphrase sharding: stronger shared control.
+- Passphrase + signing-key sharding: strongest operational separation, but more coordination.
+
 ## When to Shard the Passphrase
 
-Use passphrase sharding when recovery should require multiple custodians or locations.
+Use passphrase sharding when no single person should be able to recover alone.
 
 | Scenario | Recommended passphrase mode | Why |
 | --- | --- | --- |
-| Single operator, home lab, low coordination overhead | Not sharded | Simpler recovery path, fewer moving pieces |
-| Team-managed secrets with dual-control policy | Sharded (for example 2-of-3) | Prevents unilateral recovery by one person |
-| Multi-site continuity planning | Sharded (for example 3-of-5) | Survives one site/person being unavailable |
-| Fast incident recovery with one on-call operator | Not sharded or 1-of-1 | Reduces coordination delay in urgent restore |
+| Personal backups, single owner | Not sharded | Easiest setup and recovery |
+| Small team, shared responsibility | Sharded (for example 2-of-3) | One person alone cannot recover |
+| Multi-site continuity plans | Sharded (for example 3-of-5) | Recovery still works if one site/person is unavailable |
+| Urgent on-call restore with minimal coordination | Not sharded (or 1-of-1) | Faster incident response |
 
-Practical rule:
+Simple rule:
 
 - If your policy says "one person alone must not recover," shard the passphrase.
-- If simplicity and speed are the priority, keep it non-sharded.
+- If your top priority is simplicity and speed, keep it non-sharded.
 
-## When to Shard the Signing Key
+## When to Shard the Signing Key (and when not to)
 
-Signing-key sharding is usually needed only when you already shard the passphrase and want the same
-custody model for signing identity material.
+Most users can keep signing key mode as `embedded`.
+
+Choose `sharded` only if your process requires separate control of signing identity material.
 
 | Scenario | Signing key mode | Why |
 | --- | --- | --- |
-| Personal backup, no multi-party policy | `embedded` | Simplest and usually sufficient |
-| Enterprise dual-control custody | `sharded` | Aligns identity/signing material with quorum policy |
-| External audit/compliance workflow | `sharded` | Stronger separation of duties and custody evidence |
-| Sealed backups | `embedded` (effective behavior) | Signing-key sharding is disabled for sealed mode |
+| Personal backup or small trusted team | `embedded` | Simpler and usually enough |
+| Regulated workflow with strict separation of duties | `sharded` | Better custody separation |
+| Formal audit/compliance expectations | `sharded` | Easier to prove multi-party control |
+| Sealed backups | `embedded` (effective behavior) | Signing-key sharding is disabled in sealed mode |
 
-Practical rule:
+Simple rule:
 
 - Choose `sharded` signing keys when custody/compliance requires it.
 - Otherwise keep `embedded` for operational simplicity.
 
 ## Distribution and Storage Patterns
 
-These are example custody layouts. Adapt to your policy and risk model.
+Use these examples as templates. Adapt for your team size and risk tolerance.
 
 ### Pattern 1: Non-sharded passphrase (single operator)
 
-- Store `qr_document.pdf` and `recovery_document.pdf` in separate physical locations.
-- Keep passphrase in a different medium/location than both documents.
-- Keep one independent backup path outside Ethernity artifacts.
+- Keep `qr_document.pdf` and `recovery_document.pdf` in different places.
+- Keep passphrase somewhere separate from both docs.
+- Keep one non-Ethernity backup path as a safety net.
 
 Example:
 
@@ -96,9 +103,9 @@ Example:
 
 ### Pattern 2: Passphrase sharded 2-of-3 (small team)
 
-- Three custodians each hold one `shard-*-N-of-3.pdf`.
-- No custodian should also hold the full primary artifact set and enough other shards to meet quorum.
-- Recovery drills should explicitly test minimum quorum (2 shards).
+- Three people each hold one shard document.
+- Avoid giving any one person enough materials to recover alone.
+- Test recovery with exactly 2 shards so you know minimum quorum works.
 
 Example:
 
@@ -109,9 +116,9 @@ Example:
 
 ### Pattern 3: Passphrase sharded + signing key sharded (high assurance)
 
-- Maintain separate custodians or envelopes for passphrase shards and signing-key shards.
-- Avoid co-locating passphrase shard N and signing-key shard N by default.
-- Document who can assemble each quorum and under what incident conditions.
+- Keep passphrase shards and signing-key shards under different custody paths.
+- Do not store matching shard numbers together by default.
+- Write down who can approve and assemble each quorum during incidents.
 
 Example:
 
@@ -121,10 +128,10 @@ Example:
 
 ## Quorum Selection Tips
 
-- 2-of-3: good baseline for small teams.
-- 3-of-5: better fault tolerance, higher coordination cost.
-- Avoid very high thresholds unless drills prove response is still practical.
-- Always validate with a real drill at minimum quorum.
+- 2-of-3 is a good starting point for small teams.
+- 3-of-5 gives better resilience, but takes more coordination.
+- Avoid very high thresholds unless your drills show recovery is still practical.
+- Always test with the minimum quorum, not just with all shards.
 
 ## Playbook A: Single-File Secret Backup
 
@@ -189,7 +196,7 @@ ethernity backup \
 
 Use when:
 
-- compliance or internal policy requires multi-party control over both decryption and signing identity material.
+- compliance or internal policy requires multi-party control for both decryption and signing identity.
 
 ## Related
 

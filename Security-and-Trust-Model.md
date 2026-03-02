@@ -1,32 +1,29 @@
 # Security and Trust Model
 
-This page explains what recovery verification proves, where trust boundaries are, and how to run
-high-assurance workflows.
+This page explains, in plain language, what recovery checks mean and when you may need stronger trust controls.
 
-## Three Different Guarantees
+## Three Different Guarantees (Simple View)
 
 When recovering, separate these concepts:
 
-1. Integrity: did bytes change unexpectedly?
-2. Consistency: do these artifacts belong together?
-3. Authenticity/identity: did this set come from the signer you intended to trust?
+1. Integrity: did data get damaged or changed?
+2. Consistency: do these files belong to the same backup set?
+3. Identity: is this from the signer you expected?
 
-Ethernity strongly validates integrity and internal consistency. Authenticity strength depends on your
-operator trust model and artifact custody controls.
+Ethernity is strong on integrity and consistency checks. Identity assurance depends on how you handle
+trust and custody in your environment.
 
 ## What Verification Proves Today
 
-Recovery validation checks establish that inputs are internally coherent and cryptographically valid for
-the provided artifact set.
+Recovery checks prove that the inputs are internally valid for the set you provided.
 
-This is strong against:
+This is very good at catching:
 
 - accidental corruption
-- mixed inputs from different backup sets
-- malformed payload/frame data
+- mixed files from different backup sets
+- malformed input data
 
-It is weaker against full-set substitution if artifact provenance is untrusted. In that case, a fully
-self-consistent replacement set may still pass internal checks.
+It is weaker if someone can replace the entire artifact set and you do not use an external trust anchor.
 
 ## Practical Trust Modes
 
@@ -35,23 +32,23 @@ self-consistent replacement set may still pass internal checks.
 Interpretation:
 
 - verification is rooted in the artifact set itself
-- useful and practical for many workflows
+- simple and practical for many teams
 
 Use when:
 
 - artifact custody is controlled
-- threat model is primarily accidental error and operational mixups
+- your main risk is operator mistakes, not hostile substitution
 
 ## B) Externally anchored trust (high-assurance posture)
 
 Interpretation:
 
-- verification is tied to an external trust anchor (for example, separately managed signer key policy)
+- verification is tied to a trust anchor managed outside the artifact set
 - stronger identity assurance in adversarial environments
 
 Use when:
 
-- artifact supply path may be adversarial
+- artifact source path may be adversarial
 - regulated or high-assurance operations require independent trust anchors
 
 ## Operator Recommendations
@@ -60,6 +57,11 @@ Use when:
 - Keep independent backups and separate custody for different artifact classes.
 - Treat rescue/bypass controls as incident-only procedures.
 - For high-assurance environments, document and enforce external trust-anchor policy.
+
+If you are unsure which mode to use:
+
+- Start with self-contained trust for normal operations.
+- Move to externally anchored trust when policy/compliance requires stronger identity guarantees.
 
 ## Threat Model Quick Map
 

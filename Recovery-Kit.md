@@ -1,17 +1,17 @@
 # Recovery Kit
 
-The recovery kit is a browser-based offline recovery helper used for decryption and extraction.
+The recovery kit is a browser helper for recovery when CLI-first workflows are not practical.
 
 ## Variants
 
 Ethernity currently ships two recovery kit bundles:
 
 - `recovery_kit.bundle.html` (lean, default)
-  - no jsQR camera scanner fallback
-  - smaller artifact for printing/embedding workflows
+  - no built-in camera scanner fallback
+  - smaller file, easier to distribute/store
 - `recovery_kit.scanner.bundle.html` (scanner)
-  - includes jsQR camera scanning support
-  - larger artifact, broader browser/OS camera compatibility
+  - includes camera scanning support
+  - larger file, but easier for scan-heavy workflows
 
 Quick selection matrix:
 
@@ -25,9 +25,8 @@ Quick selection matrix:
 ## Safety Posture
 
 - Use the kit offline.
-- The kit warns when the browser reports an active network connection.
-- The browser online/offline signal is a hint, not a guarantee.
-- Treat online recovery as operator-risk behavior.
+- Treat browser "online/offline" status as a hint, not a hard guarantee.
+- If possible, run recovery in a controlled environment with no network access.
 
 ## Rebuilding the Kit (Contributors)
 
@@ -46,15 +45,15 @@ This emits both bundles into:
 
 ## Operator Notes
 
-- Prefer the lean kit for archival/printed workflows unless camera support is required.
-- Use the scanner kit when browser camera support is needed and artifact size is acceptable.
-- Paste-based recovery remains the most broadly compatible input path.
+- Pick lean when size and simplicity matter most.
+- Pick scanner when camera scanning is important.
+- Paste-based input is usually the most reliable fallback.
 
 ## Common Failure Patterns
 
-- Camera permission denied: switch to paste-based payload input.
-- Mixed document sets: clear state and re-import one set per run.
-- Parser rejects fallback text: verify source line integrity and avoid wrapped clipboard text.
+- Camera permission denied -> switch to paste-based input.
+- Mixed backup sets -> clear state and import one set at a time.
+- Fallback parse errors -> re-copy source text carefully (line wrapping often causes this).
 
 ## Related
 

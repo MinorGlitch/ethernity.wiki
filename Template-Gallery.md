@@ -1,6 +1,6 @@
 # Template Gallery
 
-Template previews and design tradeoffs for Ethernity document sets.
+Use this page to pick a design style that feels right for your workflow.
 
 Canonical template designs:
 
@@ -14,11 +14,11 @@ Canonical template designs:
 
 | Design | Character | Typical fit |
 | --- | --- | --- |
-| archive | Dense/utilitarian | archival and compact fallback-heavy sets |
-| forge | Modern/operational | mixed operator workflows and kit-index usage |
-| ledger | Default balanced | general-purpose backups and recoveries |
-| maritime | Classic visual style | printable custody-oriented workflows |
-| sentinel | High-contrast modern | scan-first workflows and dashboard-like appearance |
+| archive | compact and dense | when you want maximum information per page |
+| forge | modern and practical | mixed operational workflows |
+| ledger | balanced default | good all-around starting point |
+| maritime | classic print style | custody-focused paper workflows |
+| sentinel | bold/high contrast | scan-first workflows |
 
 ## Sentinel (A4)
 
@@ -46,6 +46,8 @@ First-page previews of the generated PDF set.
 
 - Preview appearance varies by paper size and design capabilities.
 - Recovery kit index pages appear only when the design provides a compatible index template.
+
+If you are unsure, start with `ledger`.
 
 ## Related
 

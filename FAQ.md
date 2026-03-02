@@ -5,6 +5,8 @@
 Stable v1 means backup/recovery artifacts follow the baseline contract in the format docs and are
 expected to remain backward compatible across stable v1 releases.
 
+In plain terms: backups you create now should keep working across stable v1 updates.
+
 ## Do I need the recovery kit?
 
 Not always. The primary recovery path is through CLI decode/recover using scan or fallback inputs.
@@ -14,6 +16,8 @@ The browser recovery kit is an optional helper, especially useful in constrained
 
 Rescue mode is an explicit bypass path for recovery when normal trust checks cannot be satisfied.
 Use it only with strong operator controls and clear incident context.
+
+If you do not know whether you need it, you probably do not.
 
 ## Why are there multiple PDF artifacts?
 
@@ -32,6 +36,8 @@ At minimum:
 - periodically on a fixed schedule (for example quarterly)
 - after major software upgrades before switching production workflows
 
+If your data is very important, drill more often.
+
 ## Can I recover from fallback text only?
 
 Yes. Use `--fallback-file` (or stdin fallback input) and provide shard/auth inputs when required by
@@ -41,6 +47,9 @@ the selected backup mode.
 
 It means cryptographic checks passed for the provided artifact set. For high-assurance environments,
 pair verification with external trust controls and documented custody workflows.
+
+Simple version: "verified" means the set is internally consistent. It does not automatically mean your
+external trust policy is satisfied.
 
 ## Which template designs are officially supported?
 
