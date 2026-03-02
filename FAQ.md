@@ -1,11 +1,11 @@
 # FAQ
 
-## What does "stable v1" mean?
+## What does stability mean?
 
-Stable v1 means backup/recovery artifacts follow the baseline contract in the format docs and are
-expected to remain backward compatible across stable v1 releases.
+Ethernity backups/recovery artifacts follow the baseline contract in the format docs and are
+expected to remain backward compatible across future stable releases.
 
-In plain terms: backups you create now should keep working across stable v1 updates.
+In plain terms: backups you create now should keep working across future stable updates.
 
 ## Do I need the recovery kit?
 
