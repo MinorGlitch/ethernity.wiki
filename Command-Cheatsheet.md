@@ -46,7 +46,7 @@ ethernity --debug recover --scan ./backup-demo --output ./restored.bin
 Template sections in `config.toml` use design names. Put `name = "<design>"` in each template
 section.
 
-Canonical design names:
+Supported design names:
 
 - `archive`
 - `forge`
@@ -56,22 +56,22 @@ Canonical design names:
 
 ```toml
 [templates]
-default_name = "ledger"
+default_name = "sentinel"
 
 [template]
-name = "ledger"
+name = "sentinel"
 
 [recovery_template]
-name = "ledger"
+name = "sentinel"
 
 [shard_template]
-name = "ledger"
+name = "sentinel"
 
 [signing_key_shard_template]
-name = "ledger"
+name = "sentinel"
 
 [kit_template]
-name = "ledger"
+name = "sentinel"
 ```
 
 ## Operator Defaults in Config

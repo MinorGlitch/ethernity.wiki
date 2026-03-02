@@ -68,7 +68,7 @@ Use supported design names only:
 - `maritime`
 - `sentinel`
 
-If you are unsure, start with `ledger`.
+If you are unsure, start with `sentinel`.
 
 ## Quick Checklist
 

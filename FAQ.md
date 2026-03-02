@@ -53,7 +53,7 @@ external trust policy is satisfied.
 
 ## Which template designs are officially supported?
 
-Canonical design names are:
+Supported design names are:
 
 - `archive`
 - `forge`

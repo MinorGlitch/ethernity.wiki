@@ -56,7 +56,7 @@ This keeps high-risk behavior visible in command history and review.
 
 ## Design Defaults
 
-Canonical design names:
+Supported design names:
 
 - `archive`
 - `forge`
@@ -64,7 +64,7 @@ Canonical design names:
 - `maritime`
 - `sentinel`
 
-If unsure, start with `ledger`.
+If unsure, start with `sentinel`.
 
 ## Validation Routine
 

@@ -10,7 +10,7 @@ Supported design names:
 - maritime
 - sentinel
 
-## Sentinel (A4)
+## Sentinel (Default)
 
 First-page previews of the generated PDF set.
 
@@ -27,7 +27,7 @@ Recovery kit pages (first page and last instructions page):
   <img src="images/sentinel_kit_instructions_preview.png" alt="Sentinel recovery kit instructions preview (last page)" width="48%">
 </p>
 
-## Ledger (Default)
+## Ledger
 
 First-page previews of the generated PDF set.
 
@@ -101,7 +101,7 @@ Recovery kit pages (first page and last instructions page):
 - Recovery kit index pages appear only when the design provides a compatible index template.
 - Recovery kit instruction-page previews above use the last page of each generated kit PDF.
 
-If you are unsure, start with `ledger`.
+If you are unsure, start with `sentinel`.
 
 ## Related
 
