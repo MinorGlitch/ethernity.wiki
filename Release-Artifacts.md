@@ -2,6 +2,13 @@
 
 This guide covers the release packaging outputs published via GitHub Releases and the recommended verification workflow.
 
+## Quick Verification Checklist
+
+- Download archive and matching `.sigstore.json` from the same tag.
+- Verify bundle with `cosign verify-blob --bundle ...`.
+- Confirm artifact name matches expected OS/arch.
+- Optionally inspect SBOM.
+
 ## Naming Scheme
 
 All binary archives use:
@@ -85,6 +92,11 @@ A complete archive set for each variant includes:
 - bundle files for archive/SBOM
 
 Release publishing is fail-closed: missing required variant artifacts should block publication.
+
+## Related
+
+- [[Maintainer Release Runbook]]
+- [[Troubleshooting]]
 
 ## Troubleshooting
 

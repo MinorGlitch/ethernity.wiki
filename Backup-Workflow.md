@@ -2,6 +2,12 @@
 
 Use these runbook templates as starting points. Keep one playbook per backup scenario.
 
+## Baseline Recommendations
+
+- Start with test data and run a full recover drill.
+- Use canonical design names (`archive`, `forge`, `ledger`, `maritime`, `sentinel`).
+- Keep custody-separated storage for primary, fallback, and shard artifacts.
+
 ## Backup Data Flow
 
 ```mermaid
@@ -71,3 +77,9 @@ Operator checklist:
 - [ ] Confirm threshold/count values match policy
 - [ ] Ensure each custodian receives only assigned shard document
 - [ ] Test recovery with the minimum threshold set
+
+## Related
+
+- [[Recovery Workflow]]
+- [[Command Cheatsheet]]
+- [[Security and Trust Model]]

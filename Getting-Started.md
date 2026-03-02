@@ -1,35 +1,73 @@
 # Getting Started
 
-This guide covers a practical first run of Ethernity for stable v1.
+This page gives a fast, practical first drill for Ethernity stable v1.
 
-## What Ethernity Produces
+## Prerequisites
 
-Ethernity creates printable recovery artifacts for encrypted backups, including:
-- main backup QR document(s)
-- recovery document(s)
-- optional shard documents
-- optional recovery kit documents
+- Install Ethernity (see [README](https://github.com/MinorGlitch/ethernity/blob/master/README.md)).
+- Use non-critical test data for first run.
+- Keep enough free disk space for generated PDF artifacts.
 
-## Install
+## What You Will Produce
 
-Use the project README for the current install instructions:
-- [README](https://github.com/MinorGlitch/ethernity/blob/master/README.md)
+Typical output set:
 
-## First Backup (Recommended Practice)
+- `qr_document.pdf`
+- `recovery_document.pdf`
+- optional `shard-*-N-of-K.pdf`
+- optional `signing-key-shard-*-N-of-K.pdf`
+- optional `recovery_kit_index.pdf` (design-dependent)
 
-1. Start with non-critical test files.
-2. Run a backup and generate printed recovery artifacts.
-3. Perform a full recovery drill before relying on the workflow.
-4. Store artifacts in separate physical locations as appropriate.
+## 10-Minute First Drill
 
-## Verify the Baseline
+Create test input:
 
-For stable v1 format behavior and decoder rules, use:
+```sh
+printf "ethernity test payload\n" > payload.txt
+```
+
+Run backup (with passphrase sharding + signing-key sharding):
+
+```sh
+ethernity backup \
+  --input ./payload.txt \
+  --output-dir ./backup-demo \
+  --design ledger \
+  --shard-threshold 2 \
+  --shard-count 3 \
+  --signing-key-mode sharded \
+  --signing-key-shard-threshold 2 \
+  --signing-key-shard-count 3
+```
+
+Recover from generated artifacts:
+
+```sh
+ethernity recover --scan ./backup-demo --output ./restored.txt
+```
+
+Verify output:
+
+```sh
+cmp ./payload.txt ./restored.txt
+```
+
+If `cmp` exits successfully, your end-to-end drill passed.
+
+## Operational Baseline
+
+- Run at least one drill for every workflow pattern you plan to use.
+- Store recovery materials separately (do not keep everything together).
+- Keep an independent backup path.
+
+## Verification References
+
 - [Format spec](https://github.com/MinorGlitch/ethernity/blob/master/docs/format.md)
 - [Format notes](https://github.com/MinorGlitch/ethernity/blob/master/docs/format_notes.md)
 
-## Next Steps
+## Next Pages
 
 - [[Backup Workflow]]
 - [[Recovery Workflow]]
+- [[Security and Trust Model]]
 - [[Recovery Kit]]

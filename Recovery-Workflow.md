@@ -30,6 +30,14 @@ flowchart TD
 | Scan quality poor but fallback text present | `--fallback-file` |
 | Partial scans plus shard text files | `--scan` + `--shard-fallback-file` |
 
+## Trust Interpretation
+
+Recovery verification proves integrity and internal consistency for the provided artifact set.
+For high-assurance environments, pair this with explicit external trust-anchor policy and documented
+artifact custody controls.
+
+See [[Security and Trust Model]] for threat-model framing.
+
 ## Playbook C: Offline Recovery from Scans
 
 ```sh
@@ -70,3 +78,9 @@ Operator checklist:
 - [ ] Preserve original fallback source before manual cleanup
 - [ ] Keep fallback/shard inputs grouped by document id
 - [ ] Verify output hash and rerun with a fresh copy on parser errors
+
+## Related
+
+- [[Security and Trust Model]]
+- [[Recovery Kit]]
+- [[Troubleshooting]]

@@ -2,6 +2,13 @@
 
 Common onboarding and recovery issues.
 
+## Jump to Section
+
+- Install and launch issues
+- Release verification issues
+- Recovery parser/input issues
+- macOS local unblock
+
 ## Quick Fixes
 
 | Stage | Symptom | Quick fix |
@@ -60,3 +67,10 @@ Fix:
 - avoid copying wrapped text that inserts extra whitespace
 - retry with exact exported lines or fallback source file
 - add shard/auth inputs only from the same backup set
+
+## Related
+
+- [[Recovery Workflow]]
+- [[Recovery Kit]]
+- [[Security and Trust Model]]
+- [[FAQ]]

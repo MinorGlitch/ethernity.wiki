@@ -13,6 +13,15 @@ Ethernity currently ships two recovery kit bundles:
   - includes jsQR camera scanning support
   - larger artifact, broader browser/OS camera compatibility
 
+Quick selection matrix:
+
+| Need | Recommended variant |
+| --- | --- |
+| Smallest artifact size | lean |
+| Browser camera scanning | scanner |
+| Mostly paste/text input workflows | lean |
+| Unknown browser camera reliability | scanner |
+
 ## Safety Posture
 
 - Use the kit offline.
@@ -41,7 +50,14 @@ This emits both bundles into:
 - Use the scanner kit when browser camera support is needed and artifact size is acceptable.
 - Paste-based recovery remains the most broadly compatible input path.
 
+## Common Failure Patterns
+
+- Camera permission denied: switch to paste-based payload input.
+- Mixed document sets: clear state and re-import one set per run.
+- Parser rejects fallback text: verify source line integrity and avoid wrapped clipboard text.
+
 ## Related
 
 - [[Recovery Workflow]]
+- [[Security and Trust Model]]
 - [[Troubleshooting]]
