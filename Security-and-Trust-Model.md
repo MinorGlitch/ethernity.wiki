@@ -71,6 +71,7 @@ Use when:
 
 ## Related
 
+- [[Threat Model]]
 - [[Recovery Workflow]]
 - [[Troubleshooting]]
 - [[Maintainer Release Runbook]]

@@ -23,6 +23,7 @@ If this is your first time:
 - [[Recovery Workflow]] - recovery order and input mode choices
 - [[Recovery Kit]] - lean vs scanner kit usage and offline posture
 - [[Security and Trust Model]] - what verification proves (and what it does not)
+- [[Threat Model]] - assumptions, attack surfaces, controls, and residual risks
 - [[Troubleshooting]] - common failures and quick fixes
 
 ### Maintainers

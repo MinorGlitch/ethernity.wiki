@@ -6,6 +6,7 @@
 - [[Recovery Workflow]]
 - [[Recovery Kit]]
 - [[Security and Trust Model]]
+- [[Threat Model]]
 - [[Release Artifacts]]
 - [[Maintainer Release Runbook]]
 - [[Command Cheatsheet]]
