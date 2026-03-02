@@ -1,6 +1,8 @@
 # Command Cheatsheet
 
-This page is copy/paste friendly. Start with the quick commands, then use the advanced section only if needed.
+This page is copy/paste friendly. Use it for high-frequency commands.
+
+For scenario-driven walkthroughs, use [[Backup Playbooks]] and [[Recovery Workflow]].
 
 ## Quick Commands
 
@@ -39,9 +41,10 @@ ethernity --debug backup --input ./secret.txt --output-dir ./backup-out
 ethernity --debug recover --scan ./backup-demo --output ./restored.bin
 ```
 
-## Template Config (Design Names)
+## Design Config Names
 
-Template sections in `config.toml` use design names. Put `name = "<design>"` in each template section.
+Template sections in `config.toml` use design names. Put `name = "<design>"` in each template
+section.
 
 Canonical design names:
 
@@ -116,11 +119,12 @@ Safety policy:
 - risky recovery bypass controls remain explicit CLI-only decisions
 - config defaults intentionally do not support `--rescue-mode` or `--yes`
 
-If you are just getting started, you can skip this advanced config block and use command-line flags first.
+If you are just getting started, skip this advanced config block and use command-line flags first.
 
 ## Related
 
 - [[Getting Started]]
 - [[Backup Workflow]]
+- [[Backup Playbooks]]
 - [[Recovery Workflow]]
 - [[Troubleshooting]]

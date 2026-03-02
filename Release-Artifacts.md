@@ -90,8 +90,10 @@ cosign verify-blob \
 ### 3) Inspect SBOM
 
 ```sh
-cat ethernity-vX.Y.Z-linux-x64.sbom.cdx.json
+jq '.metadata.component.name, .metadata.component.version' ethernity-vX.Y.Z-linux-x64.sbom.cdx.json
 ```
+
+If `jq` is unavailable, open the JSON file in your preferred viewer.
 
 ## Release Integrity Expectations
 
@@ -109,29 +111,4 @@ Release publishing is fail-closed: missing required variant artifacts should blo
 
 ## Troubleshooting
 
-### Missing `.sig`/`.pem`
-
-This can be valid when bundle-first signing is used. Check for `.sigstore.json` files.
-
-### macOS blocks launch with system policy errors
-
-If execution fails with `library load disallowed by system policy`, verify the archive bundle first, then apply local unblock steps:
-
-```sh
-cd ~/Downloads
-DIR="ethernity-vX.Y.Z-macos-arm64"
-
-xattr -dr com.apple.quarantine "${DIR}"
-codesign --force --deep --sign - "${DIR}/ethernity"
-"${DIR}/ethernity" --help
-```
-
-Use this only for trusted artifacts that passed Sigstore verification.
-
-### Verification fails with identity constraints
-
-Confirm you are verifying the correct tag artifact and workflow identity pattern.
-
-### Wrong architecture artifact
-
-Select the archive matching your target OS and CPU architecture from the variant matrix.
+For common verification and launch failures, use [[Troubleshooting]].

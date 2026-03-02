@@ -1,86 +1,50 @@
 # Security and Trust Model
 
-This page explains, in plain language, what recovery checks mean and when you may need stronger trust controls.
+This page is the operator-facing guide to what Ethernity verification means in practice.
 
-## Three Different Guarantees (Simple View)
+## Three Guarantees to Separate
 
-When recovering, separate these concepts:
+When you recover data, treat these as distinct:
 
-1. Integrity: did data get damaged or changed?
-2. Consistency: do these files belong to the same backup set?
-3. Identity: is this from the signer you expected?
+1. Integrity: was data changed or corrupted?
+2. Consistency: do all artifacts belong to the same backup set?
+3. Identity: is this from the signer/source you expected?
 
-Ethernity is strong on integrity and consistency checks. Identity assurance depends on how you handle
-trust and custody in your environment.
+Ethernity is strong on integrity and consistency. Identity assurance depends on your trust and custody
+controls.
 
-## What Verification Proves Today
+## What "Verified" Means
 
-Recovery checks prove that the inputs are internally valid for the set you provided.
+"Verified" means cryptographic and structural checks passed for the input set you provided.
 
-This is very good at catching:
-
-- accidental corruption
-- mixed files from different backup sets
-- malformed input data
-
-It is weaker if someone can replace the entire artifact set and you do not use an external trust anchor.
+It does not automatically mean your external trust policy is satisfied.
 
 ## Practical Trust Modes
 
-## A) Self-contained trust (default)
+### Self-contained trust (default)
 
-Interpretation:
+- Verification is rooted in the artifact set itself.
+- Strong against corruption and mixed-set errors.
+- Suitable for many operator environments with controlled custody.
 
-- verification is rooted in the artifact set itself
-- simple and practical for many teams
+### Externally anchored trust (high assurance)
 
-Use when:
+- Verification is paired with an out-of-band trust anchor.
+- Stronger against full artifact-set substitution.
+- Requires stricter policy and operational discipline.
 
-- artifact custody is controlled
-- your main risk is operator mistakes, not hostile substitution
+## Operator Baseline Controls
 
-## B) Externally anchored trust (high-assurance posture)
+- Run periodic recovery drills.
+- Keep independent backup paths.
+- Keep artifact classes in separate custody paths.
+- Treat rescue/bypass paths as incident-only controls.
 
-Interpretation:
-
-- verification is tied to a trust anchor managed outside the artifact set
-- stronger identity assurance in adversarial environments
-
-Use when:
-
-- artifact source path may be adversarial
-- regulated or high-assurance operations require independent trust anchors
-
-## Operator Recommendations
-
-- Run periodic recovery drills from printed artifacts.
-- Keep independent backups and separate custody for different artifact classes.
-- Treat rescue/bypass controls as incident-only procedures.
-- For high-assurance environments, document and enforce external trust-anchor policy.
-
-If you are unsure which mode to use:
-
-- Start with self-contained trust for normal operations.
-- Move to externally anchored trust when policy/compliance requires stronger identity guarantees.
-
-## Common Misunderstanding
-
-"Verified" does not always mean "trusted by my external policy."
-
-- Verified means internal checks passed.
-- External trust means your out-of-band trust expectations were also satisfied.
-
-## Threat Model Quick Map
-
-| Scenario | Self-contained checks | External trust anchor needed? |
-| --- | --- | --- |
-| Random file damage | strong | no |
-| Mixed shard sets | strong | no |
-| Full artifact-set substitution | limited | yes |
+If you are unsure where to start, use self-contained trust with disciplined custody and drills, then add
+external trust anchors when policy requires stronger identity guarantees.
 
 ## Related
 
 - [[Threat Model]]
 - [[Recovery Workflow]]
 - [[Troubleshooting]]
-- [[Maintainer Release Runbook]]

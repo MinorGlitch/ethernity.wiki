@@ -1,34 +1,69 @@
 # Troubleshooting
 
-If something fails, start here.
+If something fails, start here and isolate one issue at a time.
 
-## Jump to Section
+## Fast Triage Checklist
 
-- Install and launch issues
-- Release verification issues
-- Recovery parser/input issues
-- macOS local unblock
+- Confirm you are using one backup set only.
+- Confirm command flags with `ethernity <command> --help`.
+- Keep original inputs unchanged while troubleshooting.
+- Validate release artifacts before local unblock steps.
 
-## Quick Fixes
+## Common Symptoms and Quick Fixes
 
 | Stage | Symptom | Quick fix |
 | --- | --- | --- |
-| Install/Run | Binary fails with wrong architecture | Download the artifact matching your OS and CPU (`x64` or `arm64`). |
-| Install/Run | `playwright` errors during backup/render | Re-run and let startup install Chromium; unset `ETHERNITY_SKIP_PLAYWRIGHT_INSTALL` if set. |
-| macOS Launch | `library load disallowed by system policy` | Verify the archive first, then apply local unblock steps (see below). |
-| Verification | `cosign verify-blob` fails | Verify the exact archive with the matching `.sigstore.json` bundle from the same tag. |
-| Verification | expecting `.sig`/`.pem` but release has only `.sigstore.json` | This is valid for bundle-first signing; use `cosign verify-blob --bundle ...`. |
-| Recovery Input | parser rejects mixed payload text | Recover one backup set at a time (do not mix sets in one run). |
-| Recovery Input | manifest/schema-related errors | Backup artifacts likely came from an incompatible/older schema; recreate with current release. |
-| Recovery Input | `No such option` | Use `ethernity <command> --help` and current flags (for example `--qr-chunk-size`). |
-| Recovery Validation | recovered output seems wrong | Compare hashes/bytes against a trusted source and retry with fresh inputs. |
+| Install/Run | Binary fails with wrong architecture | Download artifact matching OS and CPU (`x64` or `arm64`). |
+| Install/Run | `playwright` errors during render/backup | Re-run with browser install enabled; unset `ETHERNITY_SKIP_PLAYWRIGHT_INSTALL` if needed. |
+| Verification | `cosign verify-blob` fails | Verify exact archive with matching `.sigstore.json` from same tag. |
+| Recovery Input | parser rejects mixed payload text | Recover one document set at a time. |
+| Recovery Input | `No such option` | Check current flags with command help. |
+| Recovery Validation | restored output seems wrong | Compare hashes/bytes with trusted source and retry with clean inputs. |
+
+## Recovery Input: Manifest or Schema Errors
+
+Symptoms:
+
+- errors mention manifest/schema/version incompatibility
+
+What this usually means:
+
+- mixed inputs from different backup sets
+- corrupted or truncated source data
+- artifacts produced by unsupported or pre-release tooling
+
+What to do:
+
+1. Retry with one known-good backup set only.
+2. Re-import clean source files (avoid copied/wrapped text lines).
+3. Check `ethernity --version` and artifact provenance.
+4. Regenerate artifacts only after input mixing/corruption is ruled out.
+
+Note: stable Ethernity releases are expected to preserve backward compatibility for valid stable
+artifacts.
+
+## Payload and Fallback Input Mistakes
+
+Symptoms:
+
+- invalid line format
+- unexpected frame type
+- mixed document IDs
+
+What to do:
+
+- keep one document id per recovery attempt
+- avoid wrapped text that introduces extra whitespace
+- retry with exact exported lines or original fallback source file
+- provide shard/auth inputs only from the same backup set
 
 ## macOS Local Unblock
 
 Symptom:
-- running `./ethernity` fails with `library load disallowed by system policy`.
 
-Only after `cosign verify-blob --bundle ...` succeeds:
+- running `./ethernity` fails with `library load disallowed by system policy`
+
+Only after bundle verification succeeds:
 
 ```sh
 cd ~/Downloads
@@ -39,42 +74,11 @@ codesign --force --deep --sign - "${DIR}/ethernity"
 "${DIR}/ethernity" --help
 ```
 
-Apply this only to a trusted archive you have already verified.
-
-## Provenance Bundle Confusion
-
-Symptom:
-- expecting `.sig`/`.pem` files, but release includes only `.sigstore.json`.
-
-Fix:
-- bundle-first signing is expected
-- `.sigstore.json` is the primary verification artifact
-- `.sig`/`.pem` are optional detached files
-
-Verify with:
-
-```sh
-cosign verify-blob --bundle "ethernity-vX.Y.Z-linux-x64.tar.gz.sigstore.json" "ethernity-vX.Y.Z-linux-x64.tar.gz"
-```
-
-## Payload and Fallback Input Mistakes
-
-Symptom:
-- recovery errors mentioning invalid line format, unexpected frame type, or mixed documents.
-
-Fix:
-- keep one document id per recovery attempt
-- avoid copying wrapped text that inserts extra whitespace
-- retry with exact exported lines or fallback source file
-- add shard/auth inputs only from the same backup set
-
-Quick tip:
-
-- If you are unsure, clear state and start again with only one known-good artifact set.
+Apply this only to trusted artifacts already verified with Sigstore.
 
 ## Related
 
 - [[Recovery Workflow]]
 - [[Recovery Kit]]
-- [[Security and Trust Model]]
+- [[Release Artifacts]]
 - [[FAQ]]

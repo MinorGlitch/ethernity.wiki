@@ -1,18 +1,23 @@
 ## Ethernity Wiki
 
+- [[Home]]
+
 ### Start Here
 
-- [[Home]]
 - [[Getting Started]]
+- [[Troubleshooting]]
+
+### Workflows
+
 - [[Backup Workflow]]
+- [[Backup Playbooks]]
 - [[Recovery Workflow]]
 - [[Recovery Kit]]
 
-### Safety and Trust
+### Security
 
 - [[Security and Trust Model]]
 - [[Threat Model]]
-- [[Troubleshooting]]
 
 ### References
 

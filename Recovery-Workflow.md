@@ -1,58 +1,43 @@
 # Recovery Workflow
 
-Use this page when you need to restore data from Ethernity artifacts.
+Use this page to restore data from one Ethernity backup set at a time.
 
 ## Quick Recovery Checklist
 
-- [ ] Use only one backup set per recovery run.
-- [ ] Start with `--scan` if scan files are clean.
-- [ ] Fall back to `--fallback-file` if scan quality is poor.
+- [ ] Keep one document set per recovery run.
+- [ ] Start with `--scan` when scan exports are clean.
+- [ ] Use `--fallback-file` when scan quality is poor.
 - [ ] Validate restored output against a trusted source.
 
-## Recovery Input Data Flow
+## Recovery Data Flow
 
 ```mermaid
 flowchart TD
-    A["Input Source"] --> B{"Scan files?"}
-    B -->|Yes| C["Decode QR payload lines"]
-    B -->|No| D{"Payload text lines?"}
-    D -->|Yes| E["Parse frame payloads"]
-    D -->|No| F["Parse fallback markers"]
-    C --> G["Frame validation and dedupe"]
+    A["Input source"] --> B{"Scan exports available?"}
+    B -->|Yes| C["Decode scan payload lines"]
+    B -->|No| D{"Fallback text available?"}
+    D -->|Yes| E["Parse fallback sections"]
+    D -->|No| F["Collect payload text inputs"]
+    C --> G["Validate and dedupe frames"]
     E --> G
     F --> G
-    G --> H{"Shard / auth required?"}
-    H -->|Yes| I["Collect key and auth frames"]
-    I --> J["Reassemble ciphertext"]
-    H -->|No| J
+    G --> H{"Shard or auth inputs required?"}
+    H -->|Yes| I["Collect shard/auth inputs from same set"]
+    H -->|No| J["Reassemble ciphertext"]
+    I --> J
     J --> K["Decrypt and write output"]
 ```
 
-## Input Source Selection Tips
+## Choosing Input Sources
 
-| Situation | Best Input Path |
+| Situation | Recommended path |
 | --- | --- |
-| Clean QR scans available | `--scan` |
-| QR lines copied from logs/exports | `--payloads-file` |
-| Scan quality poor but fallback text present | `--fallback-file` |
-| Partial scans plus shard text files | `--scan` + `--shard-fallback-file` |
+| Clean scan exports | `--scan` |
+| Poor scan quality but recovery text is available | `--fallback-file` |
+| Exported frame text from tools/logs | `--payloads-file` |
+| Partial scans plus shard text files | `--scan` with shard/auth inputs |
 
-Quick advice:
-
-- Use `--scan` first if you have clean scan files.
-- Use `--fallback-file` when QR scans are weak or incomplete.
-- Keep each recovery run limited to one backup set.
-
-## Trust Interpretation
-
-Recovery checks are very good at catching corruption and mixed inputs.
-
-For stricter identity assurance in high-risk environments, also use an external trust policy (for
-example, separately managed signer key expectations and custody procedures).
-
-See [[Security and Trust Model]] for threat-model framing.
-
-## Playbook C: Offline Recovery from Scans
+## Scenario: Recovery from Scan Exports
 
 ```sh
 ethernity recover \
@@ -60,7 +45,7 @@ ethernity recover \
   --output ./incident/recovered.tar
 ```
 
-If auth material is provided separately:
+If auth payloads are provided separately:
 
 ```sh
 ethernity recover \
@@ -69,12 +54,13 @@ ethernity recover \
   --output ./incident/recovered.tar
 ```
 
-Operator checklist:
-- [ ] Make sure the scan folder contains only one backup set
-- [ ] Compare recovered output against a trusted reference
-- [ ] Keep original scan exports until validation is done
+Checklist:
 
-## Playbook D: Fallback-Text-First Recovery
+- [ ] Scan directory contains one document set only.
+- [ ] Recovered output matches trusted reference.
+- [ ] Original scan exports kept until validation is complete.
+
+## Scenario: Recovery from Fallback Text
 
 ```sh
 ethernity recover \
@@ -82,19 +68,28 @@ ethernity recover \
   --output ./incident/recovered.bin
 ```
 
-Interactive stdin path:
+Stdin variant:
 
 ```sh
 cat ./incident/recovery_fallback.txt | ethernity recover --fallback-file - --output ./incident/recovered.bin
 ```
 
-Operator checklist:
-- [ ] Keep an untouched copy of fallback text before editing/cleanup
-- [ ] Keep fallback and shard inputs grouped by document id
-- [ ] If parsing fails, retry with a fresh copy of source text
+Checklist:
+
+- [ ] Keep an untouched copy of fallback text before edits.
+- [ ] Keep fallback and shard/auth inputs grouped by document id.
+- [ ] Retry with clean source text if parsing fails.
+
+## Trust Interpretation
+
+Recovery checks are strong for integrity and set consistency.
+
+For high-assurance identity guarantees, pair recovery with external trust-anchor policy and custody
+controls. See [[Security and Trust Model]].
 
 ## Related
 
-- [[Security and Trust Model]]
+- [[Backup Workflow]]
 - [[Recovery Kit]]
 - [[Troubleshooting]]
+- [[Security and Trust Model]]

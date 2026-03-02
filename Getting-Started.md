@@ -10,6 +10,8 @@ If you only remember one thing: run a real restore drill and compare the restore
 - Use test data (not real secrets) for your first run.
 - Have enough free disk space for a few PDF files.
 
+If you are on Windows, adapt shell examples to PowerShell equivalents.
+
 ## What You Will Produce
 
 You will usually get these files:
@@ -56,6 +58,18 @@ cmp ./payload.txt ./restored.txt
 
 If `cmp` prints nothing and exits successfully, your drill passed.
 
+## Design Names
+
+Use canonical design names only:
+
+- `archive`
+- `forge`
+- `ledger`
+- `maritime`
+- `sentinel`
+
+If you are unsure, start with `ledger`.
+
 ## Quick Checklist
 
 - [ ] Backup command completed successfully.
@@ -77,6 +91,7 @@ If `cmp` prints nothing and exits successfully, your drill passed.
 ## Next Pages
 
 - [[Backup Workflow]]
+- [[Backup Playbooks]]
 - [[Recovery Workflow]]
 - [[Security and Trust Model]]
 - [[Recovery Kit]]

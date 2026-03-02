@@ -4,6 +4,9 @@ This runbook is for maintainers preparing and publishing releases.
 
 If you are in a hurry, do not skip Section 2 (local checks) and Section 3 (tag/release gating).
 
+Source-of-truth automation lives in the repository workflows. Treat this runbook as operational
+guidance that should stay aligned with CI.
+
 ## Before You Tag
 
 - Ensure branch is clean and synced.
@@ -49,6 +52,8 @@ Release prechecks should block publishing unless:
 - tag resolves correctly
 - tag version matches project version at the tagged commit
 - latest CI run for target SHA is successful
+
+Manual checks here complement CI gates; they do not replace them.
 
 ## Validate Artifacts
 

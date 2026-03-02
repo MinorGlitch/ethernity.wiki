@@ -1,8 +1,8 @@
 # Template Gallery
 
-Use this page to pick a design style that feels right for your workflow.
+Use this page to pick a design style that fits your workflow.
 
-Canonical template designs:
+Canonical design names:
 
 - archive
 - forge
@@ -19,6 +19,14 @@ Canonical template designs:
 | ledger | balanced default | good all-around starting point |
 | maritime | classic print style | custody-focused paper workflows |
 | sentinel | bold/high contrast | scan-first workflows |
+
+## Which Design Should I Pick?
+
+- Start with `ledger` if you want a balanced default.
+- Choose `archive` when page density matters most.
+- Choose `forge` when you want modern visual hierarchy.
+- Choose `maritime` for custody-focused print workflows.
+- Choose `sentinel` when scan-first contrast/readability is the priority.
 
 ## Sentinel (A4)
 
