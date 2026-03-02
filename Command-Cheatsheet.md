@@ -12,6 +12,11 @@
 | Recover from fallback text | `ethernity recover --fallback-file ./fallback.txt --output ./restored.bin` |
 | Generate recovery kit PDF | `ethernity kit --output ./recovery_kit_qr.pdf` |
 
+Notes:
+
+- `recover --output` defaults to stdout only for single-file recovery.
+- Multi-file recovery requires `--output` to be a directory path.
+
 ## Global Overrides
 
 | Category | Flags | Meaning | Example |
@@ -36,24 +41,32 @@ ethernity --debug recover --scan ./backup-demo --output ./restored.bin
 
 Template sections in `config.toml` are design-name based. Use `name = "<design>"` in each template section.
 
+Canonical design names:
+
+- `archive`
+- `forge`
+- `ledger`
+- `maritime`
+- `sentinel`
+
 ```toml
 [templates]
-default_name = "sentinel"
+default_name = "ledger"
 
 [template]
-name = "sentinel"
+name = "ledger"
 
 [recovery_template]
-name = "sentinel"
+name = "ledger"
 
 [shard_template]
-name = "sentinel"
+name = "ledger"
 
 [signing_key_shard_template]
-name = "monograph"
+name = "ledger"
 
 [kit_template]
-name = "sentinel"
+name = "ledger"
 ```
 
 ## Operator Defaults in Config
@@ -96,3 +109,10 @@ render_jobs = "auto" # or positive integer
 Safety policy:
 - risky recovery bypass controls remain explicit CLI-only decisions
 - config defaults intentionally do not support `--rescue-mode` or `--yes`
+
+## Related
+
+- [[Getting Started]]
+- [[Backup Workflow]]
+- [[Recovery Workflow]]
+- [[Troubleshooting]]

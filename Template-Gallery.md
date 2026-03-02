@@ -3,14 +3,22 @@
 Template previews and design tradeoffs for Ethernity document sets.
 
 Canonical template designs:
+
 - archive
-- dossier
 - forge
 - ledger
 - maritime
-- midnight
-- monograph
 - sentinel
+
+## Quick Comparison
+
+| Design | Character | Typical fit |
+| --- | --- | --- |
+| archive | Dense/utilitarian | archival and compact fallback-heavy sets |
+| forge | Modern/operational | mixed operator workflows and kit-index usage |
+| ledger | Default balanced | general-purpose backups and recoveries |
+| maritime | Classic visual style | printable custody-oriented workflows |
+| sentinel | High-contrast modern | scan-first workflows and dashboard-like appearance |
 
 ## Sentinel (A4)
 
@@ -38,3 +46,9 @@ First-page previews of the generated PDF set.
 
 - Preview appearance varies by paper size and design capabilities.
 - Recovery kit index pages appear only when the design provides a compatible index template.
+
+## Related
+
+- [[Getting Started]]
+- [[Backup Workflow]]
+- [[Command Cheatsheet]]
