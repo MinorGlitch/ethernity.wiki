@@ -94,10 +94,12 @@ See [[Release Artifacts]] for operator-facing verification commands.
 
 - Verify release page contains all expected artifacts.
 - Spot-check verification command examples against one variant.
+- Verify Homebrew tap/bottle workflow completed if this release should update Homebrew.
 - Announce any policy-impacting changes (trust model, format, or operational behavior).
 
 ## Related
 
 - [[Release Artifacts]]
+- [[Homebrew Packaging]]
 - [[Troubleshooting]]
 - [[Command Cheatsheet]]

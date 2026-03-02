@@ -40,6 +40,7 @@ maintain trustworthy release workflows.
 
 - [[Maintainer Release Runbook]]
 - [[Release Artifacts]]
+- [[Homebrew Packaging]]
 
 ### Reference
 

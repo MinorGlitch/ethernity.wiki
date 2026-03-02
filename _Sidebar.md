@@ -38,3 +38,4 @@
 
 - [[Release Artifacts]]
 - [[Maintainer Release Runbook]]
+- [[Homebrew Packaging]]
