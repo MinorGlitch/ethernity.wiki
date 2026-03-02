@@ -43,7 +43,7 @@ Recovery kit pages (first page and last instructions page):
 
 <p align="center">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/sentinel_kit_preview.png?raw=1" alt="Sentinel recovery kit preview (first page)" width="48%">
-  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/sentinel_kit_instructions_preview.png?raw=1" alt="Sentinel recovery kit instructions preview (last page)" width="48%">
+  <img src="images/sentinel_kit_instructions_preview.png" alt="Sentinel recovery kit instructions preview (last page)" width="48%">
 </p>
 
 ## Ledger (Default)
@@ -61,7 +61,7 @@ Recovery kit pages (first page and last instructions page):
 
 <p align="center">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_kit_preview.png?raw=1" alt="Ledger recovery kit preview (first page)" width="48%">
-  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_kit_instructions_preview.png?raw=1" alt="Ledger recovery kit instructions preview (last page)" width="48%">
+  <img src="images/ledger_kit_instructions_preview.png" alt="Ledger recovery kit instructions preview (last page)" width="48%">
 </p>
 
 ## Forge (Modern)
@@ -79,7 +79,7 @@ Recovery kit pages (first page and last instructions page):
 
 <p align="center">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_kit_preview.png?raw=1" alt="Forge recovery kit preview (first page)" width="48%">
-  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_kit_instructions_preview.png?raw=1" alt="Forge recovery kit instructions preview (last page)" width="48%">
+  <img src="images/forge_kit_instructions_preview.png" alt="Forge recovery kit instructions preview (last page)" width="48%">
 </p>
 
 ## Maritime (Classic)
@@ -97,7 +97,7 @@ Recovery kit pages (first page and last instructions page):
 
 <p align="center">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_kit_preview.png?raw=1" alt="Maritime recovery kit preview (first page)" width="48%">
-  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_kit_instructions_preview.png?raw=1" alt="Maritime recovery kit instructions preview (last page)" width="48%">
+  <img src="images/maritime_kit_instructions_preview.png" alt="Maritime recovery kit instructions preview (last page)" width="48%">
 </p>
 
 ## Archive (Compact)
@@ -115,7 +115,7 @@ Recovery kit pages (first page and last instructions page):
 
 <p align="center">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_kit_preview.png?raw=1" alt="Archive recovery kit preview (first page)" width="48%">
-  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_kit_instructions_preview.png?raw=1" alt="Archive recovery kit instructions preview (last page)" width="48%">
+  <img src="images/archive_kit_instructions_preview.png" alt="Archive recovery kit instructions preview (last page)" width="48%">
 </p>
 
 ## Notes
