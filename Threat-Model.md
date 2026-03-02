@@ -12,6 +12,8 @@ It is written for both users and maintainers.
 - It cannot protect you from every risk (for example, a fully compromised endpoint).
 - You still need drills, separation of storage, and release verification discipline.
 
+If you are a regular user, read this page once and then follow [[Security and Trust Model]] for daily practice.
+
 ## Security Goals
 
 Main goals:
@@ -54,6 +56,8 @@ Each boundary can fail in different ways, so controls should be layered.
 - Compromised endpoint with full runtime control at backup/recovery time.
 - Coercion/insider threats beyond your custody policy.
 - Hardware/firmware implant-level attacks.
+
+In short: some risks can only be managed by endpoint hardening and operational policy.
 
 ## Adversary Profiles
 

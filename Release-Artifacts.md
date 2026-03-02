@@ -2,6 +2,11 @@
 
 This guide explains what files are published in releases and how to verify them before running anything.
 
+Who this page is for:
+
+- Users downloading release binaries.
+- Maintainers checking release completeness.
+
 ## Quick Verification Checklist
 
 - Download archive and matching `.sigstore.json` from the same tag.
@@ -10,6 +15,8 @@ This guide explains what files are published in releases and how to verify them 
 - Optionally inspect SBOM.
 
 If you skip verification, you are accepting extra supply-chain risk.
+
+If you are new to this, run just step 1 first (`cosign verify-blob --bundle ...`).
 
 ## Naming Scheme
 

@@ -2,6 +2,8 @@
 
 The recovery kit is a browser helper for recovery when CLI-first workflows are not practical.
 
+If you are unsure which variant to use, start with `recovery_kit.bundle.html` (lean).
+
 ## Variants
 
 Ethernity currently ships two recovery kit bundles:
@@ -54,6 +56,13 @@ This emits both bundles into:
 - Camera permission denied -> switch to paste-based input.
 - Mixed backup sets -> clear state and import one set at a time.
 - Fallback parse errors -> re-copy source text carefully (line wrapping often causes this).
+
+## Simple Usage Pattern
+
+1. Open kit file offline.
+2. Import one backup set only.
+3. Recover and validate output.
+4. If it fails, clear state and retry with clean input sources.
 
 ## Related
 

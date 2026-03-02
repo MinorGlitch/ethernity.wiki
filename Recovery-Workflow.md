@@ -2,6 +2,13 @@
 
 Use this page when you need to restore data from Ethernity artifacts.
 
+## Quick Recovery Checklist
+
+- [ ] Use only one backup set per recovery run.
+- [ ] Start with `--scan` if scan files are clean.
+- [ ] Fall back to `--fallback-file` if scan quality is poor.
+- [ ] Validate restored output against a trusted source.
+
 ## Recovery Input Data Flow
 
 ```mermaid

@@ -2,6 +2,12 @@
 
 Use this page to choose a backup style that fits your real-world needs.
 
+## Quick Decision Guide
+
+- Start with no sharding if you are a single operator and need the simplest path.
+- Use passphrase sharding if you require shared control.
+- Add signing-key sharding only when your policy requires separate control of signing identity material.
+
 ## Baseline Recommendations
 
 - Start with test data and run a full restore drill.
@@ -132,6 +138,13 @@ Example:
 - 3-of-5 gives better resilience, but takes more coordination.
 - Avoid very high thresholds unless your drills show recovery is still practical.
 - Always test with the minimum quorum, not just with all shards.
+
+## Common Mistakes to Avoid
+
+- Enabling complex sharding before completing a simple first drill.
+- Storing all artifacts in one place.
+- Never testing minimum quorum in a real drill.
+- Choosing high quorum values that your team cannot assemble quickly.
 
 ## Playbook A: Single-File Secret Backup
 

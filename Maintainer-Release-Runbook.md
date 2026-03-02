@@ -4,14 +4,14 @@ This runbook is for maintainers preparing and publishing releases.
 
 If you are in a hurry, do not skip Section 2 (local checks) and Section 3 (tag/release gating).
 
-## 1) Pre-Release Checklist
+## Before You Tag
 
 - Ensure branch is clean and synced.
 - Ensure release version metadata is aligned (`pyproject.toml`, README/security messaging).
 - Ensure generated kit bundles are current after kit source changes.
 - Confirm changelog/release notes scope.
 
-## 2) Local Verification Gate
+## Run Local Checks
 
 Run full checks before tagging:
 
@@ -40,7 +40,7 @@ node build_kit.mjs
 cd ..
 ```
 
-## 3) Tag and Release Gating
+## Tag and Release Gating
 
 Release tags are expected in `vX.Y.Z` form.
 
@@ -50,7 +50,7 @@ Release prechecks should block publishing unless:
 - tag version matches project version at the tagged commit
 - latest CI run for target SHA is successful
 
-## 4) Artifact Validation
+## Validate Artifacts
 
 Expected release matrix:
 
@@ -63,7 +63,7 @@ Expected release matrix:
 Each variant should include archive + provenance sidecars (SBOM and Sigstore bundle).
 See [[Release Artifacts]] for operator-facing verification commands.
 
-## 5) Common Failure Modes
+## Common Failure Modes
 
 ### CI green locally but release gate blocked
 
@@ -85,7 +85,7 @@ See [[Release Artifacts]] for operator-facing verification commands.
 - Re-run the exact CI command locally.
 - Confirm test selection still matches current CI workflow.
 
-## 6) Post-Release Tasks
+## After Release
 
 - Verify release page contains all expected artifacts.
 - Spot-check verification command examples against one variant.

@@ -2,6 +2,8 @@
 
 This page helps you do your first successful backup and restore with minimal setup.
 
+If you only remember one thing: run a real restore drill and compare the restored file with the original.
+
 ## Prerequisites
 
 - Install Ethernity (see [README](https://github.com/MinorGlitch/ethernity/blob/master/README.md)).
@@ -53,6 +55,13 @@ cmp ./payload.txt ./restored.txt
 ```
 
 If `cmp` prints nothing and exits successfully, your drill passed.
+
+## Quick Checklist
+
+- [ ] Backup command completed successfully.
+- [ ] Recovery command completed successfully.
+- [ ] Restored file matches original.
+- [ ] Artifacts are stored in separate locations.
 
 ## Operational Baseline
 

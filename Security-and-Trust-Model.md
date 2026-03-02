@@ -27,7 +27,7 @@ It is weaker if someone can replace the entire artifact set and you do not use a
 
 ## Practical Trust Modes
 
-## A) Self-contained trust (default operational posture)
+## A) Self-contained trust (default)
 
 Interpretation:
 
@@ -62,6 +62,13 @@ If you are unsure which mode to use:
 
 - Start with self-contained trust for normal operations.
 - Move to externally anchored trust when policy/compliance requires stronger identity guarantees.
+
+## Common Misunderstanding
+
+"Verified" does not always mean "trusted by my external policy."
+
+- Verified means internal checks passed.
+- External trust means your out-of-band trust expectations were also satisfied.
 
 ## Threat Model Quick Map
 
