@@ -31,6 +31,28 @@ First-page previews of the generated PDF set.
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/sentinel_fallback_preview.png?raw=1" alt="Sentinel fallback document preview (first page)" width="24%">
 </p>
 
+## Ledger (Default)
+
+First-page previews of the generated PDF set.
+
+<p align="center">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_main_preview.png?raw=1" alt="Ledger main document preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_shard_preview.png?raw=1" alt="Ledger shard document preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_kit_preview.png?raw=1" alt="Ledger recovery kit preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/ledger_fallback_preview.png?raw=1" alt="Ledger fallback document preview (first page)" width="24%">
+</p>
+
+## Forge (Modern)
+
+First-page previews of the generated PDF set.
+
+<p align="center">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_main_preview.png?raw=1" alt="Forge main document preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_shard_preview.png?raw=1" alt="Forge shard document preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_kit_preview.png?raw=1" alt="Forge recovery kit preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/forge_fallback_preview.png?raw=1" alt="Forge fallback document preview (first page)" width="24%">
+</p>
+
 ## Maritime (Classic)
 
 First-page previews of the generated PDF set.
@@ -40,6 +62,17 @@ First-page previews of the generated PDF set.
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_shard_preview.png?raw=1" alt="Maritime shard document preview (first page)" width="24%">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_kit_preview.png?raw=1" alt="Maritime recovery kit preview (first page)" width="24%">
   <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/maritime_fallback_preview.png?raw=1" alt="Maritime fallback document preview (first page)" width="24%">
+</p>
+
+## Archive (Compact)
+
+First-page previews of the generated PDF set.
+
+<p align="center">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_main_preview.png?raw=1" alt="Archive main document preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_shard_preview.png?raw=1" alt="Archive shard document preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_kit_preview.png?raw=1" alt="Archive recovery kit preview (first page)" width="24%">
+  <img src="https://github.com/MinorGlitch/ethernity/blob/master/images/readme/archive_fallback_preview.png?raw=1" alt="Archive fallback document preview (first page)" width="24%">
 </p>
 
 ## Notes
