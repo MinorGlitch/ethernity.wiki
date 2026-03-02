@@ -65,6 +65,17 @@ flowchart TD
 | Compliance or strict separation duties | `sharded` | Separate custody for signing identity material |
 | Sealed backups | effectively `embedded` | Signing-key sharding is disabled in sealed mode |
 
+## Mode Capability Matrix
+
+| Mode | Minimum recovery inputs | Operational complexity | Typical fit | Common failure if misapplied |
+| --- | --- | --- | --- | --- |
+| Non-sharded | main scan or fallback text (+ passphrase) | low | single-operator workflows | storing passphrase with all documents |
+| Passphrase-sharded | main inputs + shard quorum | medium | shared custody / dual control | quorum policy exists but drills are never tested |
+| Dual-sharded | main inputs + passphrase shard quorum + signing-key shard quorum | high | strict separation/compliance workflows | shard classes stored together or by same custodians |
+| Sealed | sealed main inputs (+ passphrase/shards based on mode) | medium | confidentiality-first workflows | assumptions about signing-key shard behavior in sealed mode |
+
+For concrete commands and checklists, use [[Backup Playbooks]].
+
 ## Quorum Tips
 
 - 2-of-3 is a practical baseline for small teams.

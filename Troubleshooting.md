@@ -9,6 +9,8 @@ If something fails, start here and isolate one issue at a time.
 - Keep original inputs unchanged while troubleshooting.
 - Validate release artifacts before local unblock steps.
 
+If this is an active incident, start with [[Recovery Incident Runbook]].
+
 ## Common Symptoms and Quick Fixes
 
 | Stage | Symptom | Quick fix |
@@ -19,6 +21,17 @@ If something fails, start here and isolate one issue at a time.
 | Recovery Input | parser rejects mixed payload text | Recover one document set at a time. |
 | Recovery Input | `No such option` | Check current flags with command help. |
 | Recovery Validation | restored output seems wrong | Compare hashes/bytes with trusted source and retry with clean inputs. |
+
+## Error-to-Action Index
+
+| Error fragment | Likely cause | Next action |
+| --- | --- | --- |
+| `No such option` | outdated command examples | run `ethernity <command> --help` and retry with current flags |
+| `invalid recovery text in` | malformed fallback text | re-copy source text and retry via [[Recovery Workflow]] fallback path |
+| `invalid QR payloads` | mixed/altered payload lines | use one backup set and clean exports only |
+| `unable to parse recovery text` | wrong input mode or wrapped text | switch input source (`--scan` vs `--fallback-file`) and retry |
+| `multiple files require --output` | multi-file recovery without output dir | set `--output` to a directory |
+| `auth signature verification failed` | missing/invalid auth material | add correct `--auth-*` inputs or use incident-approved rescue workflow |
 
 ## Recovery Input: Manifest or Schema Errors
 
@@ -78,6 +91,7 @@ Apply this only to trusted artifacts already verified with Sigstore.
 
 ## Related
 
+- [[Recovery Incident Runbook]]
 - [[Recovery Workflow]]
 - [[Recovery Kit]]
 - [[Release Artifacts]]

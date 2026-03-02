@@ -45,6 +45,8 @@ external trust anchors when policy requires stronger identity guarantees.
 
 ## Related
 
+- [[Recovery Incident Runbook]]
 - [[Threat Model]]
 - [[Recovery Workflow]]
+- [[Glossary and Trust Terms]]
 - [[Troubleshooting]]

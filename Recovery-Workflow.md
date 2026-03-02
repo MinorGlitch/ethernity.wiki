@@ -37,6 +37,17 @@ flowchart TD
 | Exported frame text from tools/logs | `--payloads-file` |
 | Partial scans plus shard text files | `--scan` with shard/auth inputs |
 
+## Required Inputs by Backup Mode
+
+| Backup mode | Main input | Extra inputs |
+| --- | --- | --- |
+| Non-sharded | `--scan` or `--fallback-file` or `--payloads-file` | passphrase if not prompted/provided elsewhere |
+| Passphrase-sharded | main input | shard quorum via `--shard-*` inputs |
+| Dual-sharded | main input | passphrase shard quorum + signing-key/auth inputs when required |
+| Sealed | main input | same mode-dependent inputs, with sealed-mode policy constraints |
+
+Use one backup set only for each run.
+
 ## Scenario: Recovery from Scan Exports
 
 ```sh
@@ -80,6 +91,50 @@ Checklist:
 - [ ] Keep fallback and shard/auth inputs grouped by document id.
 - [ ] Retry with clean source text if parsing fails.
 
+## Sharded and Auth Input Paths
+
+Use these options when recovery requires additional material:
+
+- `--shard-fallback-file` (repeatable)
+- `--shard-payloads-file` (repeatable)
+- `--shard-dir` (auto-loads `*.txt` shard files)
+- `--auth-fallback-file`
+- `--auth-payloads-file`
+
+Example: scan recovery with shard directory
+
+```sh
+ethernity recover \
+  --scan ./incident/scans \
+  --shard-dir ./incident/shards \
+  --output ./incident/recovered.tar
+```
+
+Example: fallback recovery with explicit shard/auth files
+
+```sh
+ethernity recover \
+  --fallback-file ./incident/recovery_fallback.txt \
+  --shard-fallback-file ./incident/shard_a.txt \
+  --shard-fallback-file ./incident/shard_b.txt \
+  --auth-payloads-file ./incident/auth_payloads.txt \
+  --output ./incident/recovered.tar
+```
+
+## Rescue Mode Decision
+
+`--rescue-mode` (alias `--skip-auth-check`) is an explicit bypass for cases where normal
+authentication verification cannot be satisfied.
+
+Use it only when all of the following are true:
+
+- normal recovery is blocked by auth verification failure
+- incident context is documented
+- operator approval path is explicit
+- recovered output is independently validated
+
+If you use rescue mode, preserve logs and inputs for post-incident review.
+
 ## Trust Interpretation
 
 Recovery checks are strong for integrity and set consistency.
@@ -90,6 +145,7 @@ controls. See [[Security and Trust Model]].
 ## Related
 
 - [[Backup Workflow]]
+- [[Recovery Incident Runbook]]
 - [[Recovery Kit]]
 - [[Troubleshooting]]
 - [[Security and Trust Model]]

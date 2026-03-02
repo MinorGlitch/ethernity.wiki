@@ -65,6 +65,7 @@ Pause normal operations and escalate if you observe:
 ## Related
 
 - [[Security and Trust Model]]
+- [[Recovery Incident Runbook]]
 - [[Recovery Workflow]]
 - [[Release Artifacts]]
 - [[Maintainer Release Runbook]]

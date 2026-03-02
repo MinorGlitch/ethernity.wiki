@@ -13,9 +13,9 @@ maintain trustworthy release workflows.
 3. [[Recovery Workflow]] (restore from scans or fallback text)
 4. [[Troubleshooting]] (when anything fails)
 
-## Choose Your Path
+## Choose Your Role
 
-### Operator path
+### New operator
 
 - [[Getting Started]]
 - [[Backup Workflow]]
@@ -24,18 +24,30 @@ maintain trustworthy release workflows.
 - [[Recovery Kit]]
 - [[Troubleshooting]]
 
-### Security and trust path
+### Incident responder
+
+- [[Recovery Incident Runbook]]
+- [[Recovery Workflow]]
+- [[Troubleshooting]]
+- [[Security and Trust Model]]
+
+### Security and trust
 
 - [[Security and Trust Model]]
 - [[Threat Model]]
 
-### Reference and maintainers
+### Maintainer
+
+- [[Maintainer Release Runbook]]
+- [[Release Artifacts]]
+
+### Reference
 
 - [[Command Cheatsheet]]
+- [[Configuration and Defaults]]
+- [[Glossary and Trust Terms]]
 - [[FAQ]]
 - [[Template Gallery]]
-- [[Release Artifacts]]
-- [[Maintainer Release Runbook]]
 
 ## Quick Safety Reminders
 

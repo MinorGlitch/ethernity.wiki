@@ -5,6 +5,10 @@
 ### Start Here
 
 - [[Getting Started]]
+
+### Incident Response
+
+- [[Recovery Incident Runbook]]
 - [[Troubleshooting]]
 
 ### Workflows
@@ -18,6 +22,11 @@
 
 - [[Security and Trust Model]]
 - [[Threat Model]]
+
+### Foundations
+
+- [[Configuration and Defaults]]
+- [[Glossary and Trust Terms]]
 
 ### References
 

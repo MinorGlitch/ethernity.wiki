@@ -127,4 +127,6 @@ If you are just getting started, skip this advanced config block and use command
 - [[Backup Workflow]]
 - [[Backup Playbooks]]
 - [[Recovery Workflow]]
+- [[Configuration and Defaults]]
+- [[Glossary and Trust Terms]]
 - [[Troubleshooting]]
