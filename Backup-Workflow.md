@@ -19,23 +19,39 @@ Use this page to choose a backup strategy that matches your custody policy and o
 
 ```mermaid
 flowchart TD
-    A["Input files or directories"] --> B["Build payload and manifest metadata"]
-    B --> C["Encrypt payload"]
-    C --> D["Chunk ciphertext into frames"]
-    D --> E["Render main QR document"]
-    C --> F["Render recovery document"]
-    D --> G{"Passphrase sharding enabled?"}
-    G -->|Yes| H["Split passphrase and render shard documents"]
-    G -->|No| I["No passphrase shards"]
-    H --> J{"Signing key mode sharded?"}
-    I --> J
-    J -->|Yes| K["Split signing key and render signing-key shards"]
-    J -->|No| L["Keep signing key embedded"]
-    E --> M["Write output directory"]
-    F --> M
-    K --> M
-    L --> M
+    A["Input files or directories"] --> B["Build manifest + raw payload bytes"]
+    B --> C{"payload_codec mode"}
+    C -->|auto/raw| D["Store payload bytes as raw"]
+    C -->|gzip| E["Compress payload and set payload_raw_len"]
+    D --> F["Encode envelope (manifest + payload bytes)"]
+    E --> F
+    F --> G["Encrypt envelope"]
+    G --> H["Chunk ciphertext into MAIN frames"]
+    H --> I{"qr_payload_codec"}
+    I -->|raw| J["QR payloads use raw frame bytes"]
+    I -->|base64| K["QR payloads use unpadded base64 text"]
+    J --> L["Render main QR document"]
+    K --> L
+    G --> M["Render recovery document"]
+    H --> N{"Passphrase sharding enabled?"}
+    N -->|Yes| O["Split passphrase and render shard documents"]
+    N -->|No| P["No passphrase shards"]
+    O --> Q{"Signing key mode sharded?"}
+    P --> Q
+    Q -->|Yes| R["Split signing key and render signing-key shards"]
+    Q -->|No| S["Keep signing key embedded"]
+    L --> T["Write output directory"]
+    M --> T
+    R --> T
+    S --> T
 ```
+
+Codec notes:
+
+- `payload_codec` is manifest metadata (`auto`, `raw`, `gzip`) that controls payload storage bytes.
+- `qr_payload_codec` controls QR transport encoding (`raw` or unpadded `base64`).
+- QR transport codec is not recorded in manifest/envelope metadata.
+- Backup codec choices are usually set through config/onboarding defaults, not per-run backup flags.
 
 ## Typical Output Files
 

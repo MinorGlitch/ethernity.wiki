@@ -14,19 +14,31 @@ Use this page to restore data from one Ethernity backup set at a time.
 ```mermaid
 flowchart TD
     A["Input source"] --> B{"Scan exports available?"}
-    B -->|Yes| C["Decode scan payload lines"]
+    B -->|Yes| C["Decode scanned payloads (raw first, then base64 fallback)"]
     B -->|No| D{"Fallback text available?"}
     D -->|Yes| E["Parse fallback sections"]
-    D -->|No| F["Collect payload text inputs"]
+    D -->|No| F["Collect payload text inputs (strict unpadded base64)"]
     C --> G["Validate and dedupe frames"]
     E --> G
     F --> G
     G --> H{"Shard or auth inputs required?"}
     H -->|Yes| I["Collect shard/auth inputs from same set"]
-    H -->|No| J["Reassemble ciphertext"]
+    H -->|No| J["Reassemble ciphertext and auth context"]
     I --> J
-    J --> K["Decrypt and write output"]
+    J --> K["Decrypt envelope"]
+    K --> L{"manifest payload_codec"}
+    L -->|raw| M["Use payload bytes as-is"]
+    L -->|gzip| N["Decompress payload using payload_raw_len bounds"]
+    M --> O["Verify file hashes and write output"]
+    N --> O
 ```
+
+Codec-aware recovery notes:
+
+- Scan sources support both QR transport modes: raw frame bytes first, then strict unpadded base64 fallback.
+- Payload text files (`--payloads-file`, `--shard-payloads-file`, `--auth-payloads-file`) must be canonical unpadded base64 lines.
+- Fallback text parsing (`--fallback-file`, `--shard-fallback-file`, `--auth-fallback-file`) uses labeled fallback blocks, not QR payload transport decoding.
+- `payload_codec` (`raw`/`gzip`) is manifest metadata applied after decryption, before file extraction.
 
 ## Choosing Input Sources
 

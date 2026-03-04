@@ -17,6 +17,12 @@ Use this page during active recovery incidents when speed and consistency matter
 | Scan quality poor but fallback text available | `--fallback-file` |
 | Recovery requires shard/auth inputs | main path + `--shard-*` and/or `--auth-*` |
 
+Codec reminders during incidents:
+
+- Scan inputs can carry raw frame bytes or base64 text; `--scan` handles both.
+- Payload text files (`--payloads-file`, `--shard-payloads-file`, `--auth-payloads-file`) must be canonical unpadded base64.
+- Envelope payload decoding follows manifest `payload_codec` (`raw`/`gzip`) after decryption.
+
 ## 3) Run Recovery
 
 Primary scan path:

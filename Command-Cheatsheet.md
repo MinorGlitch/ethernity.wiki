@@ -21,6 +21,10 @@ Notes:
 - `recover --output` defaults to stdout only for single-file recovery.
 - Multi-file recovery requires `--output` to be a directory path.
 
+Codec note:
+
+- Backup payload/storage codec and QR transport codec are configured through defaults (`config.toml` or onboarding), not dedicated per-run backup flags.
+
 ## Common Global Flags
 
 | Category | Flags | Meaning | Example |
@@ -99,6 +103,8 @@ shard_count = 0
 signing_key_mode = "" # embedded | sharded
 signing_key_shard_threshold = 0
 signing_key_shard_count = 0
+payload_codec = "auto" # auto | raw | gzip
+qr_payload_codec = "raw" # raw | base64
 
 [defaults.recover]
 output = ""
@@ -114,6 +120,12 @@ max_bytes = 1024
 [runtime]
 render_jobs = "auto" # or positive integer
 ```
+
+Codec defaults quick guidance:
+
+- `payload_codec = "auto"` is the practical default for most operators.
+- `qr_payload_codec = "raw"` is preferred for scan-driven workflows.
+- use `base64` QR payloads only when you specifically need text-based payload exports.
 
 Safety policy:
 - risky recovery bypass controls remain explicit CLI-only decisions

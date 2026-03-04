@@ -43,6 +43,15 @@ If your data is very important, drill more often.
 Yes. Use `--fallback-file` (or stdin fallback input) and provide shard/auth inputs when required by
 the selected backup mode.
 
+## What are payload codec and QR payload codec?
+
+They are different layers:
+
+- `payload_codec` (`raw` or `gzip`) is manifest metadata that controls envelope payload storage.
+- `qr_payload_codec` (`raw` or unpadded `base64`) controls how frame bytes are transported in QR payloads.
+
+Practical defaults are usually `payload_codec = "auto"` and `qr_payload_codec = "raw"`.
+
 ## What does "verified" mean in recovery output?
 
 It means cryptographic checks passed for the provided artifact set. For high-assurance environments,

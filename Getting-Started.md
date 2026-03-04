@@ -58,6 +58,20 @@ cmp ./payload.txt ./restored.txt
 
 If `cmp` prints nothing and exits successfully, your drill passed.
 
+## Codec Defaults to Know
+
+Backup/recovery now has two codec layers:
+
+- Envelope payload storage codec (`payload_codec`): `auto`, `raw`, or `gzip`.
+- QR transport codec (`qr_payload_codec`): `raw` or unpadded `base64`.
+
+Recommended baseline for first drills:
+
+- `payload_codec = "auto"`
+- `qr_payload_codec = "raw"`
+
+Set these in config defaults (or onboarding) before your drill if you need non-default behavior.
+
 ## Design Names
 
 Use supported design names only:

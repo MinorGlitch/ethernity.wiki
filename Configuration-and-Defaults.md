@@ -28,6 +28,8 @@ output_dir = ""
 shard_threshold = 0
 shard_count = 0
 signing_key_mode = ""
+payload_codec = "auto" # auto | raw | gzip
+qr_payload_codec = "raw" # raw | base64
 
 [defaults.recover]
 output = ""
@@ -43,6 +45,21 @@ max_bytes = 1024
 [runtime]
 render_jobs = "auto"
 ```
+
+## Codec Defaults
+
+Use backup defaults to control both envelope payload storage and QR transport:
+
+- `payload_codec`:
+  - `auto` (recommended baseline; gzip only when smaller)
+  - `raw` (never compress)
+  - `gzip` (always compress)
+- `qr_payload_codec`:
+  - `raw` (recommended baseline for scan-heavy workflows)
+  - `base64` (text-oriented payload workflows)
+
+Note: codec mode is normally configured through defaults/onboarding. Backup command flags do not
+currently expose per-run codec toggles.
 
 ## What Should Stay CLI-Only
 

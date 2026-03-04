@@ -2,6 +2,13 @@
 
 Use these scenarios after you understand the strategy choices in [[Backup Workflow]].
 
+Codec baseline for these playbooks:
+
+- `payload_codec = "auto"`
+- `qr_payload_codec = "raw"`
+
+If your policy requires different codec behavior, set it in config defaults before running a scenario.
+
 ## Scenario 1: Single Secret, Non-sharded
 
 Use when you are a single operator and want the simplest setup.
