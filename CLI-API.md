@@ -38,6 +38,9 @@ Fields:
 - `command`: `backup` or `recover`
 - `args`: sanitized argument summary
 
+For `backup`, `args.passphrase_generate` reflects whether the command will generate a passphrase,
+not only whether `--generate-passphrase` was explicitly provided.
+
 ### `phase`
 
 Emitted when the command enters a new stage.
@@ -86,7 +89,7 @@ Fields:
 
 - `type`: `artifact`
 - `kind`: stable artifact kind
-- `path`: absolute or user-requested output path
+- `path`: normalized filesystem path for the emitted artifact
 - `details`: optional metadata such as filename, size, hashes, or manifest path
 
 ### `result`
@@ -101,6 +104,8 @@ Fields:
 
 Backup results expose `generated_passphrase` only when Ethernity generated the passphrase for the
 run. Caller-supplied passphrases are not echoed back into NDJSON output.
+
+Result path fields use the same normalized path form as the corresponding artifact events.
 
 ### `error`
 
