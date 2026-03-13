@@ -11,9 +11,13 @@ Current commands:
 These commands write newline-delimited JSON (NDJSON) to `stdout`. In API mode, treat `stdout` as
 reserved for event records only.
 
+`ethernity api recover` does not implicitly read stdin. To recover from stdin, pass
+`--fallback-file -` explicitly.
+
 ## Contract
 
 - Schema version: `1`
+- JSON Schema file: `docs/cli_api.schema.json`
 - Transport: one JSON object per line on `stdout`
 - Encoding: UTF-8 text
 - Files and large artifacts: written to disk, then referenced by path in emitted events
@@ -95,6 +99,9 @@ Fields:
 - `ok`: `true`
 - command-specific payload
 
+Backup results expose `generated_passphrase` only when Ethernity generated the passphrase for the
+run. Caller-supplied passphrases are not echoed back into NDJSON output.
+
 ### `error`
 
 Emitted once on failure.
@@ -131,7 +138,6 @@ Current generic error codes:
 
 Current warning codes emitted by backup/recover flows:
 
-- `AUTH_CHECK_SKIPPED`
 - `AUTH_PAYLOAD_MISSING`
 - `AUTH_PAYLOAD_INVALID`
 - `AUTH_DOC_HASH_MISMATCH`
@@ -151,8 +157,11 @@ remain stable once documented here.
 Current artifact kinds:
 
 - Backup: `qr_document`, `recovery_document`, `recovery_kit_index`, `shard_document`,
-  `signing_key_shard_document`
+  `signing_key_shard_document`, `layout_debug_json`
 - Recover: `recovered_file`
+
+When `ethernity api backup --layout-debug-dir <dir>` is used, each generated layout sidecar is
+emitted as an `artifact` event with kind `layout_debug_json`.
 
 ## Example
 
@@ -172,3 +181,4 @@ Current artifact kinds:
 - Handle unknown event codes as non-fatal unless the event type is `error`
 - Use artifact paths rather than assuming output filenames
 - Prefer `code` values for logic and `message` values for display
+- Treat stdin as opt-in for `api recover`; pass `--fallback-file -` when piping recovery text
