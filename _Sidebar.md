@@ -32,6 +32,7 @@
 
 - [[FAQ]]
 - [[Command Cheatsheet]]
+- [[CLI API]]
 - [[Template Gallery]]
 
 ### Maintainers
