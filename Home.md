@@ -1,65 +1,41 @@
 # Ethernity Wiki
 
-Ethernity helps you create encrypted, printable recovery artifacts so data can be restored offline
-when normal systems are unavailable.
-
-This wiki is the operations guide: how to run backup and recovery safely, verify outcomes, and
-maintain trustworthy release workflows.
+This wiki is the operator guide. Use it when you want to run the tool, choose a workflow, or debug
+a problem without reading the full format spec first.
 
 ## Start Here
 
-1. [[Getting Started]] (first 10-minute drill)
-2. [[Backup Workflow]] (choose custody and sharding strategy)
-3. [[Recovery Workflow]] (restore from scans or fallback text)
-4. [[Troubleshooting]] (when anything fails)
+If you are new, use these pages in order:
 
-## Choose Your Role
+1. [[Getting Started]] for one successful backup and restore drill
+2. [[Backup Workflow]] to choose a sensible custody and sharding model
+3. [[Extension Workflow]] to manage changing data over time
+4. [[Recovery Workflow]] to recover from scans, payload files, or fallback text
+5. [[Troubleshooting]] when anything behaves unexpectedly
 
-### New operator
+## Most Common Tasks
 
-- [[Getting Started]]
-- [[Backup Workflow]]
-- [[Backup Playbooks]]
-- [[Recovery Workflow]]
-- [[Recovery Kit]]
-- [[Troubleshooting]]
+- First run: [[Getting Started]]
+- Choose backup mode: [[Backup Workflow]]
+- Manage changes over time: [[Extension Workflow]]
+- Copy and paste commands: [[Command Cheatsheet]]
+- Recover during an incident: [[Recovery Incident Runbook]]
+- Verify downloaded binaries: [[Release Artifacts]]
+- Understand trust guarantees: [[Security and Trust Model]]
 
-### Incident responder
+## Quick Safety Rules
 
-- [[Recovery Incident Runbook]]
-- [[Recovery Workflow]]
-- [[Troubleshooting]]
-- [[Security and Trust Model]]
-
-### Security and trust
-
-- [[Security and Trust Model]]
-- [[Threat Model]]
-
-### Maintainer
-
-- [[Maintainer Release Runbook]]
-- [[Release Artifacts]]
-- [[Homebrew Packaging]]
-
-### Reference
-
-- [[Command Cheatsheet]]
-- [[Configuration and Defaults]]
-- [[Glossary and Trust Terms]]
-- [[FAQ]]
-- [[Template Gallery]]
-
-## Quick Safety Reminders
-
-- Run a recovery drill before trusting a workflow.
-- Keep main docs, fallback docs, and shards in separate custody paths.
-- Keep an independent backup outside Ethernity.
+- Run a real recovery drill before trusting a procedure.
+- Keep one backup set per recovery attempt.
+- Keep main docs, recovery docs, and shard docs in separate custody paths.
+- Keep an independent non-Ethernity backup path.
 - Prefer offline recovery environments when practical.
 
-## Canonical Repo References
+## Repo References
 
+- [README](https://github.com/MinorGlitch/ethernity/blob/master/README.md)
 - [Format spec](https://github.com/MinorGlitch/ethernity/blob/master/docs/format.md)
 - [Format notes](https://github.com/MinorGlitch/ethernity/blob/master/docs/format_notes.md)
-- [Release artifact docs](https://github.com/MinorGlitch/ethernity/blob/master/docs/release_artifacts.md)
+- [CLI API](https://github.com/MinorGlitch/ethernity/blob/master/docs/cli_api.md)
+- [Release artifacts anchor](https://github.com/MinorGlitch/ethernity/blob/master/docs/release_artifacts.md)
 - [Security policy](https://github.com/MinorGlitch/ethernity/blob/master/SECURITY.md)

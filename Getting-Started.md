@@ -1,78 +1,82 @@
 # Getting Started
 
-This page helps you do your first successful backup and restore with minimal setup.
+This page is for your first successful drill.
 
-If you only remember one thing: run a real restore drill and compare the restored file with the original.
+Do not start with real secrets. Start with a small test file, make one backup, recover it, and
+compare the bytes.
 
-## Prerequisites
+## Before You Start
 
-- Install Ethernity (see [README](https://github.com/MinorGlitch/ethernity/blob/master/README.md)).
-- Use test data (not real secrets) for your first run.
-- Have enough free disk space for a few PDF files.
+- Install Ethernity. Use the [README](https://github.com/MinorGlitch/ethernity/blob/master/README.md) for the current install methods.
+- Use test data.
+- Keep the first drill simple. Do not start with sharding unless you already know why you need it.
 
-If you are on Windows, adapt shell examples to PowerShell equivalents.
+## What Backup Produces
 
-## What You Will Produce
-
-You will usually get these files:
+Most runs produce:
 
 - `qr_document.pdf`
 - `recovery_document.pdf`
 - optional `shard-*-N-of-K.pdf`
 - optional `signing-key-shard-*-N-of-K.pdf`
-- optional `recovery_kit_index.pdf` (design-dependent)
+- optional `recovery_kit_index.pdf` for designs that support it
 
-## First Drill (About 10 Minutes)
+## First Drill
 
-Create a tiny test file:
+Create a tiny file:
 
 ```sh
 printf "ethernity test payload\n" > payload.txt
 ```
 
-Run backup (example with sharding enabled):
+Create a backup:
 
 ```sh
 ethernity backup \
   --input ./payload.txt \
   --output-dir ./backup-demo \
-  --design ledger \
-  --shard-threshold 2 \
-  --shard-count 3 \
-  --signing-key-mode sharded \
-  --signing-key-shard-threshold 2 \
-  --signing-key-shard-count 3
+  --passphrase "ethernity test passphrase"
 ```
 
-Now recover from the generated folder:
+Recover it from the generated folder:
 
 ```sh
-ethernity recover --scan ./backup-demo --output ./restored.txt
+ethernity recover \
+  --scan ./backup-demo \
+  --passphrase "ethernity test passphrase" \
+  --output ./restored.txt
 ```
 
-Check that the recovered file matches the original:
+Compare the result:
 
 ```sh
 cmp ./payload.txt ./restored.txt
 ```
 
-If `cmp` prints nothing and exits successfully, your drill passed.
+On Windows PowerShell:
 
-## Codec Defaults to Know
+```powershell
+fc.exe /b .\payload.txt .\restored.txt
+```
 
-Backup/recovery now has two codec layers:
+If the compare step reports no differences, the drill passed.
 
-- Envelope payload storage codec (`payload_codec`): `auto`, `raw`, or `gzip`.
-- QR transport codec (`qr_payload_codec`): `raw` or unpadded `base64`.
+## Second Drill: Try A Sharded Backup
 
-Recommended baseline for first drills:
+Once the basic drill works, try a 2-of-3 passphrase-sharded backup:
 
-- `payload_codec = "auto"`
-- `qr_payload_codec = "raw"`
+```sh
+ethernity backup \
+  --input ./payload.txt \
+  --output-dir ./backup-demo-sharded \
+  --passphrase "ethernity test passphrase" \
+  --shard-threshold 2 \
+  --shard-count 3
+```
 
-Set these in config defaults (or onboarding) before your drill if you need non-default behavior.
+Then recover it with two shard documents or shard text inputs.
 
-## Design Names
+## Supported Design Names
 
 Use supported design names only:
 
@@ -84,30 +88,10 @@ Use supported design names only:
 
 If you are unsure, start with `sentinel`.
 
-## Quick Checklist
+## What To Do Next
 
-- [ ] Backup command completed successfully.
-- [ ] Recovery command completed successfully.
-- [ ] Restored file matches original.
-- [ ] Artifacts are stored in separate locations.
-
-## Operational Baseline
-
-- Run at least one real drill for each workflow style you plan to rely on.
-- Store recovery materials in separate locations.
-- Keep an independent backup path.
-
-## Verification References
-
-- [Format spec](https://github.com/MinorGlitch/ethernity/blob/master/docs/format.md)
-- [Format notes](https://github.com/MinorGlitch/ethernity/blob/master/docs/format_notes.md)
-
-## Next Pages
-
-- [[Backup Workflow]]
-- [[Backup Playbooks]]
-- [[Recovery Workflow]]
-- [[Security and Trust Model]]
-- [[Recovery Kit]]
-
-Tip: if anything fails, open [[Troubleshooting]] before changing too many settings at once.
+- Use [[Backup Workflow]] before protecting real data.
+- Use [[Extension Workflow]] if the data set will keep changing.
+- Use [[Recovery Workflow]] before writing your incident runbook.
+- Use [[Command Cheatsheet]] when you want copy/paste examples.
+- Use [[Recovery Kit]] if you want the browser-based recovery helper.

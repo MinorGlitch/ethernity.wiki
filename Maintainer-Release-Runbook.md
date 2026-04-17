@@ -77,8 +77,8 @@ See [[Release Artifacts]] for operator-facing verification commands.
 ### kit-verify fails with "bundles are out of date"
 
 - Rebuild kit bundles and commit generated outputs:
-  - `src/ethernity/kit/recovery_kit.bundle.html`
-  - `src/ethernity/kit/recovery_kit.scanner.bundle.html`
+  - `src/ethernity/resources/kit/recovery_kit.bundle.html`
+  - `src/ethernity/resources/kit/recovery_kit.scanner.bundle.html`
 
 ### Windows-only unit test failures
 

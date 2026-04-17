@@ -15,6 +15,7 @@
 
 - [[Backup Workflow]]
 - [[Backup Playbooks]]
+- [[Extension Workflow]]
 - [[Recovery Workflow]]
 - [[Recovery Kit]]
 
