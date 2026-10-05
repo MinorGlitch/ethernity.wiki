@@ -97,5 +97,5 @@ A preview may complete successfully while `ready` is false; inspect its validati
 executing. Read produced file paths from the execution result instead of guessing them.
 
 This interface replaces the older `ethernity api` event stream. Existing clients need to adapt to
-the new commands and response shape. The [v1.1 API contract](Version-1.1#automation-api) remains
+the new commands and response shape. The [v1.1 API contract](https://github.com/MinorGlitch/ethernity/blob/v1.1.0/docs/cli_api.md) remains
 available for applications using that release.

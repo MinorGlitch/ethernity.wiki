@@ -1,14 +1,8 @@
 # Ethernity
 
-<a id="ethernity-wiki"></a>
-<a id="most-common-tasks"></a>
-<a id="quick-safety-rules"></a>
-<a id="repo-references"></a>
-<a id="start-here"></a>
-
 Encrypt small files, print the backup, and restore from QR codes or printed text.
 
-Guides for **Ethernity 1.2**. Using an earlier version? See [Older releases](Older-releases).
+Guides for **Ethernity 1.2**.
 
 | What do you want to do? | Start here |
 | --- | --- |

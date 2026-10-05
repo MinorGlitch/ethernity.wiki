@@ -12,8 +12,7 @@ compatibility history, and development instructions.
 | Which older backups remain readable? | Format compatibility history in the [repository documentation](https://github.com/MinorGlitch/ethernity/tree/master/docs) |
 | How do I develop and test changes? | [Contributing](https://github.com/MinorGlitch/ethernity/blob/master/CONTRIBUTING.md) |
 
-Choose the repository tag matching your software when reading version-specific behavior.
-[Older releases](Older-releases) links directly to the preserved v1.0 and v1.1 documents.
+For older versions, use the [documentation at the matching release tag](Compatibility).
 
 ## Verification during recovery
 

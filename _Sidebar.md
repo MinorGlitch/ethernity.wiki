@@ -21,8 +21,8 @@
 - [Troubleshooting](Troubleshooting)
 - [Verify a download](Release-Artifacts)
 - [Security and formats](Reference)
+- [Compatibility](Compatibility)
 
-### Other versions and development
+### Development
 
-- [Older releases](Older-releases)
 - [Release guide](Release-guide)

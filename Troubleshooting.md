@@ -1,11 +1,5 @@
 # Troubleshooting
 
-<a id="common-symptoms-and-quick-fixes"></a>
-<a id="fast-triage"></a>
-<a id="related"></a>
-<a id="the-three-most-common-operator-mistakes"></a>
-<a id="when-to-stop-and-escalate"></a>
-
 Choose the symptom below. Keep your original backup documents while working with a copy of the
 inputs. For the normal recovery steps, see [Restore files](Restore-files).
 
@@ -13,7 +7,7 @@ inputs. For the normal recovery steps, see [Restore files](Restore-files).
 
 Run `ethernity --help`. v1.2 uses `ethernity run`; v1.1 uses commands such as `ethernity recover`.
 Match the example to your installed version. See [Command line](Command-line) or
-[Older releases](Older-releases).
+[Compatibility](Compatibility).
 
 ## QR codes will not scan
 

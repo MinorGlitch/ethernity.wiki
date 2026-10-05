@@ -57,4 +57,4 @@ ethernity run --config ./config.toml backup --input ./example.txt --preview
 ```
 
 Use the settings file created by the app. Older versions used some different keys; see
-[older configuration documentation](Version-1.1#configuration).
+[documentation at your release tag](Compatibility).

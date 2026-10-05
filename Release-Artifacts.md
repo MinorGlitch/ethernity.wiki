@@ -1,18 +1,5 @@
 # Verify a download
 
-<a id="1-verify-sigstore-bundle-recommended"></a>
-<a id="2-verify-detached-signature-optional-path"></a>
-<a id="3-inspect-sbom"></a>
-<a id="companion-files"></a>
-<a id="naming-scheme"></a>
-<a id="published-variant-matrix"></a>
-<a id="quick-verification-checklist"></a>
-<a id="related"></a>
-<a id="release-artifacts-and-verification"></a>
-<a id="release-integrity-expectations"></a>
-<a id="troubleshooting"></a>
-<a id="verification-workflow"></a>
-
 Download the archive for your operating system and CPU from
 [GitHub Releases](https://github.com/MinorGlitch/ethernity/releases), along with its matching
 `.sigstore.json` file. Both must come from the same release.

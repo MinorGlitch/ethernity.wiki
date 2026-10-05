@@ -82,6 +82,6 @@ After publication, install from the tap and run `brew test ethernity`.
 
 ## Keep the wiki aligned
 
-For the next release, review the task guides against the real command help and app labels. Keep
-one page per task, preserve old URLs as short links to their replacements, and keep released
-instructions under [Older releases](Older-releases). Specifications stay in the repository.
+For the next release, review the task guides against the real command help and app labels.
+Keep one page per current task. Link to release tags for older documentation. Specifications stay
+in the repository.

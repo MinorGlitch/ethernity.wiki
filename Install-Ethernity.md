@@ -1,6 +1,6 @@
 # Install Ethernity
 
-These guides cover Ethernity 1.2. For earlier versions, see [Older releases](Older-releases).
+These guides cover Ethernity 1.2.
 
 ## macOS and Linux
 
@@ -40,7 +40,7 @@ recover one. Use `ethernity --help` for launch instructions and `ethernity run -
 scriptable commands.
 
 If your installation has `backup` and `recover` directly under `ethernity`, it uses the older CLI.
-Follow the [v1.1 guide](Version-1.1) until you upgrade.
+Use the documentation at your [release tag](Compatibility) until you upgrade.
 
 ## After upgrading
 
