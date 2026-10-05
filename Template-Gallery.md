@@ -1,34 +1,8 @@
-# Template Gallery
+<a id="template-gallery"></a>
+<a id="related"></a>
 
-Use this page to pick a design style that fits your workflow.
+# Print designs
 
-Supported design names:
+See the [print design gallery](Print-designs) for actual page previews.
 
-- `archive`
-- `forge`
-- `ledger`
-- `maritime`
-- `sentinel`
-
-There is no security difference between these designs. Choose based on readability, printability,
-and how formal you want the document set to look.
-
-| Design | Practical fit |
-| --- | --- |
-| `sentinel` | balanced default for most operators |
-| `ledger` | technical, structured look |
-| `forge` | modern presentation style |
-| `maritime` | more classic document feel |
-| `archive` | compact, utilitarian presentation |
-
-If you are unsure, start with `sentinel`.
-
-For current screenshots, use the repo README:
-
-- [README previews](https://github.com/MinorGlitch/ethernity/blob/master/README.md)
-
-## Related
-
-- [[Getting Started]]
-- [[Backup Workflow]]
-- [[Command Cheatsheet]]
+For older software, see [Older releases](Older-releases).

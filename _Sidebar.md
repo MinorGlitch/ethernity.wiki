@@ -1,43 +1,28 @@
-## Ethernity Wiki
+[Ethernity](Home)
 
-- [[Home]]
+### Start
 
-### Start Here
+- [Install](Install-Ethernity)
+- [Create a backup](Create-a-backup)
+- [Restore files](Restore-files)
 
-- [[Getting Started]]
+### Backup and recovery
 
-### Incident Response
+- [Update a backup](Update-a-backup)
+- [Rebuild a backup](Rebuild-a-backup)
+- [Replace recovery sheets](Replace-recovery-sheets)
+- [Offline recovery kit](Offline-recovery-kit)
 
-- [[Recovery Incident Runbook]]
-- [[Troubleshooting]]
+### Reference
 
-### Workflows
+- [Settings](Settings)
+- [Print designs](Print-designs)
+- [Command line](Command-line)
+- [Troubleshooting](Troubleshooting)
+- [Verify a download](Release-Artifacts)
+- [Security and formats](Reference)
 
-- [[Backup Workflow]]
-- [[Backup Playbooks]]
-- [[Extension Workflow]]
-- [[Recovery Workflow]]
-- [[Recovery Kit]]
+### Other versions and development
 
-### Security
-
-- [[Security and Trust Model]]
-- [[Threat Model]]
-
-### Foundations
-
-- [[Configuration and Defaults]]
-- [[Glossary and Trust Terms]]
-
-### References
-
-- [[FAQ]]
-- [[Command Cheatsheet]]
-- [[CLI API]]
-- [[Template Gallery]]
-
-### Maintainers
-
-- [[Release Artifacts]]
-- [[Maintainer Release Runbook]]
-- [[Homebrew Packaging]]
+- [Older releases](Older-releases)
+- [Release guide](Release-guide)

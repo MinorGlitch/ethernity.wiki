@@ -1,114 +1,71 @@
-# Release Artifacts and Verification
+# Verify a download
 
-This guide explains what files are published in releases and how to verify them before running anything.
+<a id="1-verify-sigstore-bundle-recommended"></a>
+<a id="2-verify-detached-signature-optional-path"></a>
+<a id="3-inspect-sbom"></a>
+<a id="companion-files"></a>
+<a id="naming-scheme"></a>
+<a id="published-variant-matrix"></a>
+<a id="quick-verification-checklist"></a>
+<a id="related"></a>
+<a id="release-artifacts-and-verification"></a>
+<a id="release-integrity-expectations"></a>
+<a id="troubleshooting"></a>
+<a id="verification-workflow"></a>
 
-Who this page is for:
+Download the archive for your operating system and CPU from
+[GitHub Releases](https://github.com/MinorGlitch/ethernity/releases), along with its matching
+`.sigstore.json` file. Both must come from the same release.
 
-- Users downloading release binaries.
-- Maintainers checking release completeness.
+## Choose the archive
 
-## Quick Verification Checklist
-
-- Download archive and matching `.sigstore.json` from the same tag.
-- Verify bundle with `cosign verify-blob --bundle ...`.
-- Confirm artifact name matches expected OS/arch.
-- Optionally inspect SBOM.
-
-If you skip verification, you are accepting extra supply-chain risk.
-
-If you are new to this, run just step 1 first (`cosign verify-blob --bundle ...`).
-
-## Naming Scheme
-
-All binary archives use:
-
-```text
-ethernity-{tag}-{os}-{arch}.{zip|tar.gz}
-```
-
-Examples:
-- `ethernity-vX.Y.Z-linux-x64.tar.gz`
-- `ethernity-vX.Y.Z-windows-x64.zip`
-
-Archives extract into a versioned root directory:
+Binary archives follow this pattern:
 
 ```text
-ethernity-{tag}-{os}-{arch}
+ethernity-vX.Y.Z-OS-ARCH.tar.gz
+ethernity-vX.Y.Z-windows-x64.zip
 ```
 
-## Published Variant Matrix
+The release page lists the available variants. Linux and macOS archives use `tar.gz`; Windows
+uses ZIP. Keep the whole extracted directory together.
 
-Current release matrix:
-- Linux x64 (`tar.gz`)
-- Linux arm64 (`tar.gz`)
-- macOS x64 (`tar.gz`)
-- macOS arm64 (`tar.gz`)
-- Windows x64 (`zip`)
+An archive's `.sbom.cdx.json` file lists its software components. That file has its own signature
+bundle. The signature bundle is sufficient for verification; separate `.sig` and `.pem` files
+are not required.
 
-## Companion Files
+## Verify the signature
 
-Each archive comes with extra verification files:
-- `*.sbom.cdx.json` - CycloneDX SBOM
-- `*.sigstore.json` - Sigstore bundle for signed artifacts (archive and SBOM)
-- `*.sig` and `*.pem` - optional detached signature/certificate pair (may be absent)
-
-Notes:
-- Bundle-first verification is the canonical path.
-- If detached files are present, both `.sig` and `.pem` are expected together.
-
-## Verification Workflow
-
-### 1) Verify Sigstore bundle (recommended)
+Install [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/). For a tag-triggered
+v1.2.0 Linux x64 release, run:
 
 ```sh
 cosign verify-blob \
-  --bundle ethernity-vX.Y.Z-linux-x64.tar.gz.sigstore.json \
-  ethernity-vX.Y.Z-linux-x64.tar.gz
-```
-
-Optional stricter identity constraints:
-
-```sh
-cosign verify-blob \
-  --bundle ethernity-vX.Y.Z-linux-x64.tar.gz.sigstore.json \
+  --bundle ethernity-v1.2.0-linux-x64.tar.gz.sigstore.json \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'https://github.com/.+/.+/.github/workflows/pyinstaller.yml@refs/tags/.+' \
-  ethernity-vX.Y.Z-linux-x64.tar.gz
+  --certificate-identity https://github.com/MinorGlitch/ethernity/.github/workflows/pyinstaller.yml@refs/tags/v1.2.0 \
+  ethernity-v1.2.0-linux-x64.tar.gz
 ```
 
-### 2) Verify detached signature (optional path)
+Replace the version, operating system, and architecture with the files you downloaded. The
+expected certificate identity names this repository's release workflow and the release tag.
+A manually dispatched release can instead use the workflow's `refs/heads/master` identity;
+confirm the release run and its selected tag before using that identity. Do not accept an arbitrary
+repository or workflow just because its certificate is valid.
 
-Use this only when both `.sig` and `.pem` exist:
+Cosign checks the supplied file, signature, certificate identity, and issuer. See the
+[Sigstore verification documentation](https://docs.sigstore.dev/cosign/verifying/verify/) for its
+verification options.
 
-```sh
-cosign verify-blob \
-  --certificate ethernity-vX.Y.Z-linux-x64.tar.gz.pem \
-  --signature ethernity-vX.Y.Z-linux-x64.tar.gz.sig \
-  ethernity-vX.Y.Z-linux-x64.tar.gz
-```
+To check the SBOM, repeat the command with its `.sbom.cdx.json` file and matching bundle.
 
-### 3) Inspect SBOM
+## If verification fails
 
-```sh
-jq '.metadata.component.name, .metadata.component.version' ethernity-vX.Y.Z-linux-x64.sbom.cdx.json
-```
+Check that the archive and bundle came from the same release and that the expected identity
+matches the publication run. Download them again from the project's release page if necessary.
+If verification still fails, do not run the archive; report the failing filenames and command.
 
-If `jq` is unavailable, open the JSON file in your preferred viewer.
+macOS or Windows may also check platform signing when you launch the executable. A successful
+Sigstore check does not remove an operating-system warning. Preserve the exact warning when
+reporting a launch problem.
 
-## Release Integrity Expectations
-
-A complete archive set for each variant includes:
-- archive
-- SBOM
-- bundle files for archive/SBOM
-
-Release publishing is fail-closed: missing required variant artifacts should block publication.
-
-## Related
-
-- [[Maintainer Release Runbook]]
-- [[Troubleshooting]]
-
-## Troubleshooting
-
-For common verification and launch failures, use [[Troubleshooting]].
+For preparing a release or publishing Homebrew packages, see the [release guide](Release-guide).
