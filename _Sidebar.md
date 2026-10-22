@@ -3,6 +3,7 @@
 ### Start
 
 - [Install](Install-Ethernity)
+- [Capacity and page counts](Capacity-and-page-counts)
 - [Create a backup](Create-a-backup)
 - [Restore files](Restore-files)
 

@@ -6,6 +6,7 @@ Guides for **Ethernity 1.2**.
 
 | What do you want to do? | Start here |
 | --- | --- |
+| Find out how much paper your files will need | [Capacity and page counts](Capacity-and-page-counts) |
 | Make your first paper backup | [Create a backup](Create-a-backup) |
 | Recover files from pages you already have | [Restore files](Restore-files) |
 | Add or replace files in a backup | [Update a backup](Update-a-backup) |

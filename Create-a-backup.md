@@ -3,6 +3,10 @@
 Start with a small test file. A standalone backup supports up to 2,048 files and 1 MiB of encrypted
 data, measured after compression and encryption.
 
+For practical examples of how many pages files need, see
+[capacity and page counts](Capacity-and-page-counts). The QR pages and complete printed set have
+different page counts.
+
 ## Create the documents
 
 Launch `ethernity`, then choose **Create backup**.
