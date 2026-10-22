@@ -16,6 +16,11 @@ ethernity-vX.Y.Z-windows-x64.zip
 The release page lists the available variants. Linux and macOS archives use `tar.gz`; Windows
 uses ZIP. Keep the whole extracted directory together.
 
+Starting with 1.2, releases will also include installer scripts and `SHA256SUMS`. The scripts
+require a matching checksum and can additionally verify the Sigstore signature. Checksums detect
+changed downloads; they do not independently establish who published a file. These installer
+files are not present in older releases.
+
 An archive's `.sbom.cdx.json` file lists its software components. That file has its own signature
 bundle. The signature bundle is sufficient for verification; separate `.sig` and `.pem` files
 are not required.

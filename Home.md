@@ -2,7 +2,8 @@
 
 Encrypt small files, print the backup, and restore from QR codes or printed text.
 
-Guides for **Ethernity 1.2**.
+Guides for **Ethernity 1.2**, which is not yet released. See [installation](Install-Ethernity)
+for currently available downloads and version differences.
 
 | What do you want to do? | Start here |
 | --- | --- |
