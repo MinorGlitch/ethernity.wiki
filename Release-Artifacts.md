@@ -16,6 +16,11 @@ ethernity-vX.Y.Z-windows-x64.zip
 The release page lists the available variants. Linux and macOS archives use `tar.gz`; Windows
 uses ZIP. Keep the whole extracted directory together.
 
+Starting with 1.2, the native variants are macOS ARM64, Linux x64 and ARM64, and Windows x64.
+Intel Mac archives and Homebrew bottles are no longer built. Intel Mac users can use the
+[Python installation route](Install-Ethernity#package-managers), which is not tested on Intel
+macOS in CI. Older release assets remain available.
+
 Starting with 1.2, releases will also include installer scripts and `SHA256SUMS`. The scripts
 require a matching checksum and can additionally verify the Sigstore signature. Checksums detect
 changed downloads; they do not independently establish who published a file. These installer

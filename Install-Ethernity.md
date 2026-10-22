@@ -42,6 +42,10 @@ They check the download, validate the new executable before replacing an install
 support removal without deleting application settings. Download the script from the release,
 not from `master`. The scripts and their checksum files are not available in older releases.
 
+Starting with 1.2, native macOS downloads and Homebrew bottles will be available only for Apple
+silicon. Intel Mac users can use uv or pipx as shown above; Intel macOS is not tested in CI.
+Older Intel downloads remain available on their release pages.
+
 WinGet support is also being prepared. Do not use a WinGet installation command until the
 package is accepted into the community repository.
 

@@ -59,8 +59,8 @@ an error; do not replace published files or move the tag to work around it.
 Homebrew consumes the published stable release's prepared source archive. It needs the generated
 kit bundles included in that archive, so GitHub's automatic source archive is not a substitute.
 
-The Homebrew workflow stages a formula, validates it on Intel macOS, Apple silicon, and Linux,
-and builds bottles before updating the tap. The protected `homebrew-production` environment is
+The Homebrew workflow stages a formula, validates it on Apple silicon macOS and Linux x64,
+and builds those two bottles before updating the tap. The protected `homebrew-production` environment is
 the only publication job with the tap credential. Builders must not receive it.
 
 Confirm that the configured tap repository, stable tag, formula version, and archive checksums
