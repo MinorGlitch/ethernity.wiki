@@ -6,9 +6,9 @@ You still need the backup pages and the passphrase or recovery sheets.
 
 ## Create a kit PDF
 
-1. Choose **Tools > Offline recovery kit** in the app.
+1. Choose **Recovery Kit** in the app.
 2. Choose a destination, paper size, and print design.
-3. Choose **Lean** for the smaller kit with manual QR input, or **Scanner** for camera input.
+3. Choose **Paste text** for the smaller kit, or **Paste text + scan QR codes** for camera input.
 4. Review the PDF and choose **Create PDF**.
 
 For a script:
@@ -17,7 +17,7 @@ For a script:
 ethernity run print-kit --output ./recovery-kit.pdf --preview
 ```
 
-Replace `--preview` with `--yes` to create it. Add `--variant scanner` for the scanner kit.
+Replace `--preview` with `--yes` to create it. Add `--variant scanner` to include camera scanning.
 Print at actual size. Follow the PDF's loader instructions to reconstruct the HTML file, then
 save a digital copy too. Test this process before storing the printed kit.
 
@@ -25,14 +25,15 @@ save a digital copy too. Test this process before storing the printed kit.
 
 1. Open the recovered HTML file in a browser on a disconnected computer. The kit checks the
    browser's reported connection state; disconnect the network yourself.
-2. Under **Collect backup**, paste the backup's printed text or QR payloads. The Scanner variant
-   can also collect QR codes with the camera. Include the
+2. Under **Add backup**, paste the backup's printed text or QR payloads, then choose **Add backup**.
+   The camera-enabled kit can also scan QR codes. Include the
    [updates required for your version](Restore-files#choose-the-documents).
-3. Under **Recover passphrase**, supply enough recovery shares from one set. Skip this step if
-   you already have the passphrase.
-4. Under **Unlock & download**, enter the passphrase and choose the recovery target.
-5. Enter the separately saved full fingerprint in **Expected head**, or acknowledge that the
-   kit can only assess the supplied pages. Select **Unlock & extract**.
+3. Under **Recovery sheets**, paste enough sheets from one set and choose **Add sheets**. Skip
+   this step if you already have the passphrase.
+4. Under **Recover files**, enter the passphrase. Expand **Choose a version or check a fingerprint**
+   to select a version or enter the separately saved full **Expected backup fingerprint**.
+5. Without that fingerprint, acknowledge that the supplied pages may not include the newest
+   update. Choose **Unlock backup**, or **Recover original backup** to ignore updates.
 6. Download the recovered files and check their contents.
 
 A sealed backup also needs an independently trusted signing-key fingerprint to verify its

@@ -1,6 +1,6 @@
 # Print designs
 
-Choose a design in **Create backup > Print setup** or save a default under **Tools > Settings > Print**.
+Choose a design in **Backup > Print setup** or save a default under **Settings > Print**.
 Designs change the page layout, typography, and color. They use the same backup format.
 
 These previews were generated with Ethernity 1.2 from the same small example file on A4 paper.

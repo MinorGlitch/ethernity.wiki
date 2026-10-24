@@ -9,7 +9,7 @@ different page counts.
 
 ## Create the documents
 
-Launch `ethernity`, then choose **Create backup**.
+Launch `ethernity`, then choose **Backup**.
 
 1. In **Files**, choose the files or folders to include. Check the stored paths shown in the app.
 2. In **Recovery**, keep the default of three recovery sheets, any two required. Ethernity

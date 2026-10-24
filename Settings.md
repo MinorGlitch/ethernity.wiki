@@ -1,6 +1,6 @@
 # Settings
 
-Open **Tools > Settings**. Changes save as you make them. Check the save status before leaving;
+Open **Settings**. Changes save as you make them. Check the save status before leaving;
 if saving fails, correct the reported problem and choose **Retry save**.
 
 Settings provide defaults for future tasks. A choice made inside a task applies to that task.

@@ -23,6 +23,7 @@
 - [Verify a download](Release-Artifacts)
 - [Security and formats](Reference)
 - [Compatibility](Compatibility)
+- [1.2 release notes](https://github.com/MinorGlitch/ethernity/blob/61cf85ad69656a6d29a10e9596582b56a46936d5/docs/releases/1.2.0.md)
 
 ### Development
 

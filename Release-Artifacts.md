@@ -21,7 +21,7 @@ Intel Mac archives and Homebrew bottles are no longer built. Intel Mac users can
 [Python installation route](Install-Ethernity#package-managers), which is not tested on Intel
 macOS in CI. Older release assets remain available.
 
-Starting with 1.2, releases will also include installer scripts and `SHA256SUMS`. The scripts
+The 1.2 release file set includes installer scripts and `SHA256SUMS`. The scripts
 require a matching checksum and can additionally verify the Sigstore signature. Checksums detect
 changed downloads; they do not independently establish who published a file. These installer
 files are not present in older releases.
@@ -61,8 +61,8 @@ Check that the archive and bundle came from the same release and that the expect
 matches the publication run. Download them again from the project's release page if necessary.
 If verification still fails, do not run the archive; report the failing filenames and command.
 
-macOS or Windows may also check platform signing when you launch the executable. A successful
-Sigstore check does not remove an operating-system warning. Preserve the exact warning when
-reporting a launch problem.
+Ethernity binaries do not have Apple Developer ID signatures, macOS notarization, or Windows
+Authenticode signatures. Sigstore verification checks the release files but does not remove
+operating-system warnings. Preserve the exact warning when reporting a launch problem.
 
 For preparing a release or publishing Homebrew packages, see the [release guide](Release-guide).

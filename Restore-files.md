@@ -16,7 +16,7 @@ their own sheets. Older replacement sets tied to a specific update may also need
 
 ## Restore in the app
 
-1. Launch `ethernity` and choose **Restore files**.
+1. Launch `ethernity` and choose **Restore**.
 2. Load the backup documents. Use **Paste printed text...** if scanning is unavailable, or
    **Load exported data...** for saved QR payloads.
 3. Choose an unlock method and enter the passphrase or load the required recovery sheets.

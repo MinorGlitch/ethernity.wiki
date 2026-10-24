@@ -60,7 +60,7 @@ occupy space in the PDF. Use its page count to plan printing.
 
 ## Check your own files
 
-1. Open **Create backup** and select the files you want to keep.
+1. Open **Backup** and select the files you want to keep.
 2. Choose your paper size and design. The app's **Backup pages** estimate covers the main QR PDF.
 3. Create the documents and check **Total printed pages** in the result. Open the PDFs before
    printing to see how that total is divided between the backup, text fallback, and other pages.

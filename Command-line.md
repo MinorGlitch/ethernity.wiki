@@ -1,6 +1,8 @@
 # Command line
 
-`ethernity` opens the terminal app. `ethernity run` provides commands for scripts.
+`ethernity` opens the terminal app. `ethernity --web` opens the same app in a local browser.
+`ethernity run` provides commands for scripts. See [browser mode](Install-Ethernity#browser-mode)
+for session behavior.
 
 | Task | Command |
 | --- | --- |
@@ -30,7 +32,7 @@ Use two of the recovery-sheet PDFs from the generated set:
 
 ```sh
 ethernity run restore \
-  --scan ./backup/qr_document.pdf \
+  --scan ./backup \
   --recovery-document ./sheet-1.pdf \
   --recovery-document ./sheet-2.pdf \
   --output ./restored \

@@ -10,6 +10,9 @@ define the gates. Read them at the revision you intend to release.
 
 ## Prepare the revision
 
+The [1.2 release notes](https://github.com/MinorGlitch/ethernity/blob/61cf85ad69656a6d29a10e9596582b56a46936d5/docs/releases/1.2.0.md)
+are prepared; tagging and publication remain pending. PyPI publisher setup is also pending.
+
 1. Review the complete diff and commit the intended changes. Remove temporary outputs from the
    release checkout. Confirm that package metadata, kit metadata, and release notes name the same
    version.
@@ -38,9 +41,16 @@ The release workflow builds and checks the packages. A manual release run must d
 `master` and use the intended tag. The workflow checks the tag again before publication and
 stops if it moved.
 
-The protected `release` environment controls signing and publication. Its approvals, tag rules,
-immutable-release settings, and platform signing secrets must be configured as required by the
-workflow. Never put credentials in the wiki.
+The `release` environment permits `master` and `v*` tags. The repository protects release tags
+and uses immutable releases. Keep these controls in place.
+
+Sigstore signing uses GitHub Actions identity through OIDC. The workflow does not require Apple
+Developer ID, notarization, or Windows Authenticode certificates. It does not produce binaries
+with those platform signatures.
+
+The workflow currently generates GitHub release notes automatically. Use the prepared 1.2 notes
+as the reviewed release description when publishing; committing the notes file does not attach
+it to a release.
 
 ## Check the published files
 
@@ -49,10 +59,22 @@ workflow. Never put credentials in the wiki.
 - Smoke-test the packaged executable, including backup and restore, on the supported platforms.
 - Check that the bundled browser kit loads offline and restores the compatibility fixtures.
 - Check that the release notes and wiki match the published commands and behavior.
+- Update publication status in the release notes only after checking the actual GitHub, Homebrew,
+  and PyPI versions. WinGet community submission and acceptance remain separate steps.
 
 Release publication starts as a draft. Retrying may add missing files to that draft only when
 existing files match byte for byte. A conflicting file or a partial already-published release is
 an error; do not replace published files or move the tag to work around it.
+
+## PyPI publication
+
+Stable, published releases start a PyPI job that verifies and uploads the Python distributions
+from the GitHub release. Drafts and prereleases do not start that job.
+
+Publisher setup is still pending. Before publishing 1.2 to PyPI, configure the trusted publisher
+for `ethernity-paper` with owner `MinorGlitch`, repository `ethernity`, workflow `pyinstaller.yml`,
+and environment `release`. The workflow uses short-lived OIDC credentials, not a stored PyPI token.
+Without the matching publisher configuration, the PyPI job can fail after GitHub publication.
 
 ## Homebrew publication
 
@@ -76,7 +98,8 @@ After publication, install from the tap and run `brew test ethernity`.
 | Tag or version mismatch | The tag target, package version, and selected release version. |
 | Missing qualifying CI | A successful push run on `master` for the exact tagged commit. |
 | Missing kit bundles | The kit build and the bundle list expected by wheel and PyInstaller checks. |
-| Signing or notarization failure | Protected-environment approval, required credentials, and the platform job logs. |
+| Sigstore signing failure | The signing job logs, GitHub OIDC identity, and its `id-token: write` permission. |
+| PyPI publication failure | The trusted publisher must match the repository, workflow, and `release` environment. |
 | Existing release file differs | Whether this is an attempt to replace already-published bytes. Stop and investigate. |
 | Homebrew rejects the source archive | The prepared release source archive and its checksum, rather than the automatic GitHub archive. |
 
